@@ -5,6 +5,23 @@ This document lets you know what has changed in the Xamarin.iOS package. For cha
 - [iOS Changelog](https://github.com/apptentive/apptentive-kit-ios/blob/main/CHANGELOG.md)
 - [Android Changelog](https://github.com/apptentive/apptentive-kit-android/blob/main/CHANGELOG.md)
 
+# 2026-12-01 - v7.4.0
+
+- Apptentive iOS SDK 7.4.0
+- Apptentive Android SDK 7.1.1
+
+#### Requirements
+
+- .NET 10 (`net10.0-ios`, `net10.0-android`)
+- iOS 15.0 or later (required by ApptentiveKit 7.x). Set `SupportedOSPlatformVersion` for iOS to 15.0 in your app's project file.
+- Apps built with the iOS 27 SDK (Xcode 27) must adopt the UIKit scene lifecycle: add a `UIApplicationSceneManifest` to `Platforms/iOS/Info.plist` and a `SceneDelegate` class deriving from `MauiUISceneDelegate`. Otherwise the build fails with error MT7199, and the app crashes at launch on iOS 27.
+
+#### New & Improved
+
+- Updated ApptentiveKit for iOS to 7.4.0 (from the official release `ApptentiveKit.xcframework`)
+- Region (including EU and CA) and override base URL support
+- The SDK can now be remotely disabled, and interaction throttling is configured from the server
+
 # 2024-04-24 - v6.7.0
 
 - Apptentive iOS SDK 6.7.0
