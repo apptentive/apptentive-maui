@@ -50,9 +50,9 @@
 	</ItemGroup>
 
 	<ItemGroup Condition="'$(TargetFramework)' == 'net10.0-android'">
-	 <PackageReference Include="ApptentiveFeedback" Version="7.4.0" />
+	 <!-- <PackageReference Include="ApptentiveFeedback" Version="7.4.0" /> -->
         <!-- For development: -->
-        <!-- <ProjectReference Include="..\ApptentiveKit.Android\ApptentiveFeedback\ApptentiveFeedback\ApptentiveFeedback.csproj" /> -->
+	    <ProjectReference Include="..\ApptentiveKit.Android\ApptentiveFeedback\ApptentiveFeedback\ApptentiveFeedback.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>
