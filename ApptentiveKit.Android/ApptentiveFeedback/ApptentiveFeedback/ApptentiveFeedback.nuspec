@@ -2,7 +2,7 @@
   <metadata>
     <id>ApptentiveFeedback</id>
     <title>ApptentiveFeedback for Maui Android</title>
-    <version>7.1.1</version>
+    <version>7.4.0</version>
     <authors>Apptentive</authors>
     <owners>Apptentive</owners>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
@@ -15,32 +15,21 @@
      <group targetFramework="net10.0-android35.0">
      <dependency id="Xamarin.AndroidX.AppCompat" version="1.6.1.7" />
      <dependency id="GoogleGson" version="2.10.1.8" />
-     <dependency id="Xamarin.AndroidX.Legacy.Support.V4" version="1.0.0.23" />
      <dependency id="Xamarin.Kotlin.StdLib" version="1.9.23" />
      <dependency id="Xamarin.AndroidX.Fragment.Ktx" version="1.6.2.2" />
      <dependency id="Xamarin.AndroidX.Lifecycle.LiveData" version="2.7.0.1" />
      <dependency id="Xamarin.AndroidX.Lifecycle.Common" version="2.7.0.1" />
      <dependency id="Xamarin.Google.Android.Material" version="1.10.0.3" />
      <dependency id="Xamarin.GooglePlayServices.Base" version="118.2.0.5" />
-     <dependency id="Newtonsoft.Json" version="13.0.3" />
      <dependency id="Xamarin.AndroidX.Fragment" version="1.6.2.2" />
+     <dependency id="Xamarin.AndroidX.ConstraintLayout" version="2.1.4.10" />
 	   <dependency id="Xamarin.Google.Android.Play.Review" version="2.0.1.7" />
 	   <dependency id ="Xamarin.Google.Android.Play.Review.Ktx" version="2.0.1.7"/>
-     <dependency id="ApptentiveCore" version="7.1.1" />
-     <dependency id="ApptentiveCoreUI" version="7.1.1" />
-     <dependency id="ApptentiveInAppReview" version="7.1.1" />
-     <dependency id="ApptentiveInitiator" version="7.1.1" />
-     <dependency id="ApptentiveNavigateToLink" version="7.1.1" />
-     <dependency id="ApptentiveEnjoymentDialog" version="7.1.1" />
-     <dependency id="ApptentiveSurvey" version="7.1.1" />
-     <dependency id="ApptentiveNotes" version="7.1.1" />
-     <dependency id="ApptentiveRatings" version="7.1.1" />
-     <dependency id="ApptentiveMessageCenter" version="7.1.1" />
      </group>
      </dependencies>
   </metadata>
   <files>
-    <file src="../ApptentiveFeedback/bin/Release/net10.0-android/apptentive-feedback-7.1.1.aar" target="lib/net10.0-android35.0/"/>
+    <file src="../ApptentiveFeedback/bin/Release/net10.0-android/apptentive-kit-android-7.4.0.aar" target="lib/net10.0-android35.0/"/>
     <file src="../ApptentiveFeedback/bin/Release/net10.0-android/ApptentiveFeedback.xml" target="lib/net10.0-android35.0/"/>
     <file src="../ApptentiveFeedback/bin/Release/net10.0-android/ApptentiveFeedback.dll" target="lib/net10.0-android35.0/"/>
   </files>

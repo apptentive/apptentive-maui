@@ -5,10 +5,10 @@ This document lets you know what has changed in the Xamarin.iOS package. For cha
 - [iOS Changelog](https://github.com/apptentive/apptentive-kit-ios/blob/main/CHANGELOG.md)
 - [Android Changelog](https://github.com/apptentive/apptentive-kit-android/blob/main/CHANGELOG.md)
 
-# 2026-12-01 - v7.4.0
+# 2026-12-02 - v7.4.0
 
 - Apptentive iOS SDK 7.4.0
-- Apptentive Android SDK 7.1.1
+- Apptentive Android SDK 7.4.0
 
 #### Requirements
 
@@ -19,6 +19,7 @@ This document lets you know what has changed in the Xamarin.iOS package. For cha
 #### New & Improved
 
 - Updated ApptentiveKit for iOS to 7.4.0 (from the official release `ApptentiveKit.xcframework`)
+- Updated ApptentiveKit for Android to 7.4.0 (consolidated monolithic `apptentive-kit-android-7.4.0.aar`)
 - Region (including EU and CA) and override base URL support
 - The SDK can now be remotely disabled, and interaction throttling is configured from the server
 
