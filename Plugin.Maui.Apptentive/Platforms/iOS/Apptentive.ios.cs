@@ -10,6 +10,29 @@ public partial interface IApptentive {
 
 partial class ApptentiveImplementation: IApptentive
 {
+    // ApptentiveKit 7.4+ is @MainActor: calling it off the main thread crashes
+    // (EXC_BREAKPOINT in swift_task_checkIsolated). Marshal every call to the main thread.
+    private static readonly NSObject MainThreadInvoker = new NSObject();
+
+    private static void OnMain(Action action)
+    {
+        if (NSThread.IsMain) {
+            action();
+        } else {
+            MainThreadInvoker.InvokeOnMainThread(action);
+        }
+    }
+
+    private static T OnMain<T>(Func<T> func)
+    {
+        if (NSThread.IsMain) {
+            return func();
+        }
+
+        T result = default!;
+        MainThreadInvoker.InvokeOnMainThread(() => result = func());
+        return result;
+    }
     public event EventNotificationHandler? EventEngaged;
 
     public event AuthenticationFailureHandler? AuthenticationFailed;
@@ -17,7 +40,7 @@ partial class ApptentiveImplementation: IApptentive
     public void Register(Configuration Configuration, Action<bool>? completion)
     {
         NSNotificationCenter.DefaultCenter.AddObserver(new NSString("com.apptentive.apptentiveEventEngaged"), HandleEventEngaged, null);
-        ApptentiveKit.iOS.Apptentive.Shared.AuthenticationFailureCallback = HandleAuthenticationFailed;
+        OnMain(() => ApptentiveKit.iOS.Apptentive.Shared.AuthenticationFailureCallback = HandleAuthenticationFailed);
 
         ApptentiveConfiguration iosConfiguration = new ApptentiveConfiguration(Configuration.ApptentiveKey, Configuration.ApptentiveSignature);
         iosConfiguration.LogLevel = (ApptentiveKit.iOS.ApptentiveLogLevel)Configuration.LogLevel;
@@ -27,81 +50,81 @@ partial class ApptentiveImplementation: IApptentive
         iosConfiguration.Region = Configuration.Region;
         iosConfiguration.OverrideBaseUrl = NSUrl.FromString(Configuration.OverrideBaseUrl);
 
-        ApptentiveKit.iOS.Apptentive.Shared.Theme = UITheme.CustomerOnly;
+        OnMain(() => ApptentiveKit.iOS.Apptentive.Shared.Theme = UITheme.CustomerOnly);
 
-		ApptentiveKit.iOS.Apptentive.Shared.Register(iosConfiguration, completion);
+		OnMain(() => ApptentiveKit.iOS.Apptentive.Shared.Register(iosConfiguration, completion));
     }
 
     public void Engage(string Event, Action<bool>? completion = null) {
-        ApptentiveKit.iOS.Apptentive.Shared.Engage(Event, null, completion);
+        OnMain(() => ApptentiveKit.iOS.Apptentive.Shared.Engage(Event, null, completion));
     }
 
     public void CanShowInteraction(string Event, Action<bool> completion) {
-        ApptentiveKit.iOS.Apptentive.Shared.QueryCanShowInteraction(Event, (bool result) => completion(result));
+        OnMain(() => ApptentiveKit.iOS.Apptentive.Shared.QueryCanShowInteraction(Event, (bool result) => completion(result)));
     }
 
     public void PresentMessageCenter() {
-        ApptentiveKit.iOS.Apptentive.Shared.PresentMessageCenter(null);
+        OnMain(() => ApptentiveKit.iOS.Apptentive.Shared.PresentMessageCenter(null));
     }
 
     public void CanShowMessageCenter(Action<bool> completion) {
-        ApptentiveKit.iOS.Apptentive.Shared.QueryCanShowMessageCenter((bool result) => completion(result));
+        OnMain(() => ApptentiveKit.iOS.Apptentive.Shared.QueryCanShowMessageCenter((bool result) => completion(result)));
     }
 
     public void SetPersonName(string PersonName) {
-        ApptentiveKit.iOS.Apptentive.Shared.PersonName = PersonName;
+        OnMain(() => ApptentiveKit.iOS.Apptentive.Shared.PersonName = PersonName);
     }
 
     public void setPersonEmailAddress(string PersonEmailAddress) {
-        ApptentiveKit.iOS.Apptentive.Shared.PersonEmailAddress = PersonEmailAddress;
+        OnMain(() => ApptentiveKit.iOS.Apptentive.Shared.PersonEmailAddress = PersonEmailAddress);
     }
 
     public void addCustomPersonData(string Key, string Value) {
-        ApptentiveKit.iOS.Apptentive.Shared.AddCustomPersonData(Value, Key);
+        OnMain(() => ApptentiveKit.iOS.Apptentive.Shared.AddCustomPersonData(Value, Key));
     }
 
     public void addCustomPersonData(string Key, double Value) {
-        ApptentiveKit.iOS.Apptentive.Shared.AddCustomPersonData(new NSNumber(Value), Key);
+        OnMain(() => ApptentiveKit.iOS.Apptentive.Shared.AddCustomPersonData(new NSNumber(Value), Key));
     }
 
     // TODO: Add overloads for int, float, etc.?
 
     public void addCustomPersonData(string Key, bool Value) {
-        ApptentiveKit.iOS.Apptentive.Shared.AddCustomPersonData(Value, Key);
+        OnMain(() => ApptentiveKit.iOS.Apptentive.Shared.AddCustomPersonData(Value, Key));
     }
 
     public void removeCustomPersonData(string Key) {
-        ApptentiveKit.iOS.Apptentive.Shared.RemoveCustomPersonData(Key);
+        OnMain(() => ApptentiveKit.iOS.Apptentive.Shared.RemoveCustomPersonData(Key));
     }
 
     public void addCustomDeviceData(string Key, string Value) {
-        ApptentiveKit.iOS.Apptentive.Shared.AddCustomDeviceData(Value, Key);
+        OnMain(() => ApptentiveKit.iOS.Apptentive.Shared.AddCustomDeviceData(Value, Key));
     }
 
     public void addCustomDeviceData(string Key, double Value) {
-        ApptentiveKit.iOS.Apptentive.Shared.AddCustomDeviceData(new NSNumber(Value), Key);
+        OnMain(() => ApptentiveKit.iOS.Apptentive.Shared.AddCustomDeviceData(new NSNumber(Value), Key));
     }
 
     // TODO: Add overloads for int, float, etc.?
 
     public void addCustomDeviceData(string Key, bool Value) {
-        ApptentiveKit.iOS.Apptentive.Shared.AddCustomDeviceData(Value, Key);
+        OnMain(() => ApptentiveKit.iOS.Apptentive.Shared.AddCustomDeviceData(Value, Key));
 
     }
 
     public void removeCustomDeviceData(string Key) {
-        ApptentiveKit.iOS.Apptentive.Shared.RemoveCustomDeviceData(Key);
+        OnMain(() => ApptentiveKit.iOS.Apptentive.Shared.RemoveCustomDeviceData(Key));
     }
 
     // TODO: Push notification integration
     // This should maybe be platform-specific, where they `using` the native module. 
 
     public int UnreadMessageCount { get {
-        return (int)ApptentiveKit.iOS.Apptentive.Shared.UnreadMessageCount;
+        return OnMain(() => (int)ApptentiveKit.iOS.Apptentive.Shared.UnreadMessageCount);
     }}
 
     public void sentAttachmentText(string Text) {
-        ApptentiveKit.iOS.Apptentive.Shared.SendAttachment(Text);
+        OnMain(() => ApptentiveKit.iOS.Apptentive.Shared.SendAttachment(Text));
     }
 
     //public void sendAttachmentImage(System.Drawing.Image image) {
@@ -113,22 +136,22 @@ partial class ApptentiveImplementation: IApptentive
         var Data = NSData.FromStream(File);
 
         if (Data != null) {
-            ApptentiveKit.iOS.Apptentive.Shared.SendAttachment(Data, MimeType);
+            OnMain(() => ApptentiveKit.iOS.Apptentive.Shared.SendAttachment(Data, MimeType));
         } else {
             // FIXME: log an error?
         }
     }
 
     public void LogIn(string Token, Action<bool, string?>? Completion) {
-        ApptentiveKit.iOS.Apptentive.Shared.LogIn(Token, (bool Success, NSError Error) => Completion?.Invoke(Success, Error?.LocalizedDescription) );
+        OnMain(() => ApptentiveKit.iOS.Apptentive.Shared.LogIn(Token, (bool Success, NSError Error) => Completion?.Invoke(Success, Error?.LocalizedDescription) ));
     }
 
     public void LogOut() {
-        ApptentiveKit.iOS.Apptentive.Shared.LogOut();
+        OnMain(() => ApptentiveKit.iOS.Apptentive.Shared.LogOut());
     }
 
     public void UpdateToken(string Token, Action<bool>? Completion) {
-        ApptentiveKit.iOS.Apptentive.Shared.UpdateToken(Token, Completion);
+        OnMain(() => ApptentiveKit.iOS.Apptentive.Shared.UpdateToken(Token, Completion));
     }
 
     private void HandleEventEngaged(NSNotification notification)
