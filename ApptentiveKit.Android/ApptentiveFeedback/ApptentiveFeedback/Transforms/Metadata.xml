@@ -35,6 +35,10 @@
     <remove-node path="/api/package[@name='apptentive.com.android.feedback.model.payloads']" />
     <remove-node path="/api/package[@name='apptentive.com.android.feedback.utils']" />
 
+    <!-- Package-private interfaces/classes from the monolithic AAR that cause binding errors -->
+    <remove-node path="/api/package[@name='apptentive.com.android.core']/interface[@name='Provider']"/>
+    <remove-node path="/api/package[@name='apptentive.com.android.core']/class[@name='AndroidLoggerProvider']/implements[@name='apptentive.com.android.core.Provider']"/>
+
 
     <attr path="/api/package[@name='apptentive.com.android.feedback']/class[@name='Apptentive']/method[@name='register' and count(parameter)=2 and parameter[1][@type='android.app.Application'] and parameter[2][@type='apptentive.com.android.feedback.ApptentiveConfiguration']]" name="visibility">internal</attr>
     <attr path="/api/package[@name='apptentive.com.android.feedback']/class[@name='Apptentive']/method[@name='register' and count(parameter)=3 and parameter[1][@type='android.app.Application'] and parameter[2][@type='apptentive.com.android.feedback.ApptentiveConfiguration'] and parameter[3][@type='apptentive.com.android.feedback.RegisterCallback']]" name="visibility">internal</attr>
