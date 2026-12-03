@@ -2,7 +2,7 @@
 <package >
   <metadata>
     <id>Apptentive.iOS</id>
-    <version>7.0.0</version>
+    <version>7.4.0</version>
     <title>ApptentiveKit iOS wrapper for Maui plugin</title>
     <authors>Apptentive</authors>
     <owners>Apptentive</owners>

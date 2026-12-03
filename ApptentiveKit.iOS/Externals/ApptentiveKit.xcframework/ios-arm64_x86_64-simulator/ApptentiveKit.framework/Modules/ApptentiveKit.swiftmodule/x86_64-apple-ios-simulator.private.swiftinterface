@@ -1,15 +1,15 @@
 // swift-interface-format-version: 1.0
-// swift-compiler-version: Apple Swift version 6.2.3 (swiftlang-6.2.3.3.21 clang-1700.6.3.2)
-// swift-module-flags: -target x86_64-apple-ios15.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 6 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -module-name ApptentiveKit
-// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.3
+// swift-compiler-version: Apple Swift version 6.4 (swiftlang-6.4.0.27.1 clang-2100.3.27.1)
+// swift-module-flags: -target x86_64-apple-ios15.0-simulator -enable-objc-interop -enable-library-evolution -language-mode 6 -O -enable-experimental-feature DebugDescriptionMacro -module-name ApptentiveKit
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4
+import Combine
 import CommonCrypto
 import CoreTelephony
 import CryptoKit
 import DeveloperToolsSupport
 import Foundation
-import MobileCoreServices
 import OSLog
-import PhotosUI
+@preconcurrency import PhotosUI
 import QuickLook
 import QuickLookThumbnailing
 import SafariServices
@@ -19,170 +19,159 @@ import Swift
 import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
-import UserNotifications
-import WebKit
+@preconcurrency import UserNotifications
+@preconcurrency import WebKit
 import _Concurrency
+import _PhotosUI_SwiftUI
+import _QuickLook_SwiftUI
 import _StringProcessing
 import _SwiftConcurrencyShims
-@objc @_hasMissingDesignatedInitializers @_Concurrency.MainActor @preconcurrency public class DialogViewController : UIKit.UIViewController, ApptentiveKit.DialogViewModelDelegate {
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor @preconcurrency @objc override dynamic public var next: UIKit.UIResponder? {
+@objc @_hasMissingDesignatedInitializers @_Concurrency::MainActor @preconcurrency public class DialogViewController : UIKit::UIViewController, ApptentiveKit::DialogViewModelDelegate {
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public var next: UIKit::UIResponder? {
     @objc get
   }
-  #endif
-  @_Concurrency.MainActor @preconcurrency @objc override dynamic public func viewDidLoad()
-  @_Concurrency.MainActor @preconcurrency @objc override dynamic public func viewDidAppear(_ animated: Swift.Bool)
-  @_Concurrency.MainActor public func dismiss()
-  @_Concurrency.MainActor public func dialogViewModel(_: ApptentiveKit.DialogViewModel, didLoadImage imageData: ApptentiveKit.DialogViewModel.Image)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func viewDidLoad()
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func viewDidAppear(_ animated: Swift::Bool)
+  @_Concurrency::MainActor public func dismiss()
+  @_Concurrency::MainActor public func dialogViewModel(_: ApptentiveKit::DialogViewModel, didLoadImage imageData: ApptentiveKit::DialogViewModel.ApptentiveKit::Image)
   @objc deinit
 }
-@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @_Concurrency.MainActor @preconcurrency public class EnjoymentDialogViewController : ApptentiveKit.DialogViewController {
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @_Concurrency::MainActor @preconcurrency public class EnjoymentDialogViewController : ApptentiveKit::DialogViewController {
   @objc deinit
 }
-@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @_Concurrency.MainActor @preconcurrency public class TextModalViewController : ApptentiveKit.DialogViewController {
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @_Concurrency::MainActor @preconcurrency public class TextModalViewController : ApptentiveKit::DialogViewController {
   @objc deinit
 }
-extension ApptentiveKit.DialogViewModel {
-  public enum Image : Swift.Equatable {
+extension ApptentiveKit::DialogViewModel {
+  public enum Image : Swift::Equatable {
     case none
-    case loading(altText: Swift.String, layout: ApptentiveKit.DialogViewModel.Image.Layout)
-    case loaded(image: UIKit.UIImage, acessibilityLabel: Swift.String, layout: ApptentiveKit.DialogViewModel.Image.Layout)
-    public enum Layout : Swift.String {
+    case loading(altText: Swift::String, layout: ApptentiveKit::DialogViewModel.ApptentiveKit::Image.ApptentiveKit::Layout)
+    case loaded(image: UIKit::UIImage, acessibilityLabel: Swift::String, layout: ApptentiveKit::DialogViewModel.ApptentiveKit::Image.ApptentiveKit::Layout)
+    public enum Layout : Swift::String {
       case fullWidth
       case leading
       case trailing
       case center
-      #if compiler(>=5.3) && $NonescapableTypes
-      public init?(rawValue: Swift.String)
-      #endif
-      public typealias RawValue = Swift.String
-      public var rawValue: Swift.String {
+      public init?(rawValue: Swift::String)
+      public typealias RawValue = Swift::String
+      public var rawValue: Swift::String {
         get
       }
     }
-    public static func == (a: ApptentiveKit.DialogViewModel.Image, b: ApptentiveKit.DialogViewModel.Image) -> Swift.Bool
+    public static func == (a: ApptentiveKit::DialogViewModel.ApptentiveKit::Image, b: ApptentiveKit::DialogViewModel.ApptentiveKit::Image) -> Swift::Bool
   }
 }
-extension ApptentiveKit.DialogViewModel {
+extension ApptentiveKit::DialogViewModel {
   @_hasMissingDesignatedInitializers public class Action {
-    final public let label: Swift.String
-    final public let actionType: ApptentiveKit.DialogViewModel.Action.ActionType
-    final public let buttonTapped: @_Concurrency.MainActor @Sendable () -> Swift.Void
-    public enum ActionType : Swift.String {
+    final public let label: Swift::String
+    final public let actionType: ApptentiveKit::DialogViewModel.ApptentiveKit::Action.ApptentiveKit::ActionType
+    final public let buttonTapped: @_Concurrency::MainActor @Sendable () -> Swift::Void
+    public enum ActionType : Swift::String {
       case dismiss
       case interaction
       case yes
       case no
-      #if compiler(>=5.3) && $NonescapableTypes
-      public init?(rawValue: Swift.String)
-      #endif
-      public typealias RawValue = Swift.String
-      public var rawValue: Swift.String {
+      public init?(rawValue: Swift::String)
+      public typealias RawValue = Swift::String
+      public var rawValue: Swift::String {
         get
       }
     }
     @objc deinit
   }
 }
-extension ApptentiveKit.SurveyViewModel {
-  @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @_Concurrency.MainActor public class RangeQuestion : ApptentiveKit.SurveyViewModel.Question {
-    @_Concurrency.MainActor final public let minValue: Swift.Int
-    @_Concurrency.MainActor final public let maxValue: Swift.Int
-    @_Concurrency.MainActor final public let minText: Swift.String?
-    @_Concurrency.MainActor final public let maxText: Swift.String?
-    @_Concurrency.MainActor public var selectedValueIndex: Swift.Int? {
+extension ApptentiveKit::SurveyViewModel {
+  @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @_Concurrency::MainActor public class RangeQuestion : ApptentiveKit::SurveyViewModel.ApptentiveKit::Question {
+    @_Concurrency::MainActor final public let minValue: Swift::Int
+    @_Concurrency::MainActor final public let maxValue: Swift::Int
+    @_Concurrency::MainActor final public let minText: Swift::String?
+    @_Concurrency::MainActor final public let maxText: Swift::String?
+    @Combine::Published<Swift::Int?> @_projectedValueProperty($selectedValueIndex) @_Concurrency::MainActor public var selectedValueIndex: Swift::Int? {
       get
     }
-    #if compiler(>=5.3) && $NonescapableTypes
-    @_Concurrency.MainActor public var value: Swift.Int? {
+    @_Concurrency::MainActor public var $selectedValueIndex: Combine::Published<Swift::Int?>.Combine::Publisher {
       get
     }
-    #endif
-    @_Concurrency.MainActor public var choiceLabels: [Swift.String] {
+    @_Concurrency::MainActor public var value: Swift::Int? {
       get
     }
-    @_Concurrency.MainActor public func selectValue(at index: Swift.Int)
-    @_Concurrency.MainActor public var accessibilityHintForSegment: Swift.String {
+    @_Concurrency::MainActor public var choiceLabels: [Swift::String] {
+      get
+    }
+    @_Concurrency::MainActor public func selectValue(at index: Swift::Int)
+    @_Concurrency::MainActor public var accessibilityHintForSegment: Swift::String {
       get
     }
     @objc deinit
   }
 }
-extension ApptentiveKit.MessageCenterViewModel {
-  @_hasMissingDesignatedInitializers public class Message : Swift.Equatable {
-    final public let nonce: Swift.String
-    final public let direction: ApptentiveKit.MessageCenterViewModel.Message.Direction
-    final public let isAutomated: Swift.Bool
-    final public let attachments: [ApptentiveKit.MessageCenterViewModel.Message.Attachment]
-    final public let sender: ApptentiveKit.MessageCenterViewModel.Message.Sender?
-    final public let body: Swift.String?
-    final public let sentDate: Foundation.Date
-    final public let accessibilityLabel: Swift.String?
-    final public let accessibilityHint: Swift.String?
-    final public let statusText: Swift.String
-    public static func == (lhs: ApptentiveKit.MessageCenterViewModel.Message, rhs: ApptentiveKit.MessageCenterViewModel.Message) -> Swift.Bool
-    public enum Direction : Swift.Equatable {
-      case sentFromDashboard(ApptentiveKit.MessageCenterViewModel.Message.ReadStatus)
-      case sentFromDevice(ApptentiveKit.MessageCenterViewModel.Message.SentStatus)
+extension ApptentiveKit::MessageCenterViewModel {
+  @_hasMissingDesignatedInitializers public class Message : Swift::Equatable {
+    final public let nonce: Swift::String
+    final public let direction: ApptentiveKit::MessageCenterViewModel.ApptentiveKit::Message.ApptentiveKit::Direction
+    final public let isAutomated: Swift::Bool
+    final public let attachments: [ApptentiveKit::MessageCenterViewModel.ApptentiveKit::Message.ApptentiveKit::Attachment]
+    final public let sender: ApptentiveKit::MessageCenterViewModel.ApptentiveKit::Message.ApptentiveKit::Sender?
+    final public let body: Swift::String?
+    final public let sentDate: Foundation::Date
+    final public let accessibilityLabel: Swift::String?
+    final public let accessibilityHint: Swift::String?
+    final public let statusText: Swift::String
+    public static func == (lhs: ApptentiveKit::MessageCenterViewModel.ApptentiveKit::Message, rhs: ApptentiveKit::MessageCenterViewModel.ApptentiveKit::Message) -> Swift::Bool
+    public enum Direction : Swift::Equatable {
+      case sentFromDashboard(ApptentiveKit::MessageCenterViewModel.ApptentiveKit::Message.ApptentiveKit::ReadStatus)
+      case sentFromDevice(ApptentiveKit::MessageCenterViewModel.ApptentiveKit::Message.ApptentiveKit::SentStatus)
       case automated
-      public static func == (a: ApptentiveKit.MessageCenterViewModel.Message.Direction, b: ApptentiveKit.MessageCenterViewModel.Message.Direction) -> Swift.Bool
+      public static func == (a: ApptentiveKit::MessageCenterViewModel.ApptentiveKit::Message.ApptentiveKit::Direction, b: ApptentiveKit::MessageCenterViewModel.ApptentiveKit::Message.ApptentiveKit::Direction) -> Swift::Bool
     }
-    public enum SentStatus : Swift.Codable, Swift.Equatable {
+    public enum SentStatus : Swift::Codable, Swift::Equatable {
       case draft
       case queued
       case sending
       case sent
       case failed
-      public static func == (a: ApptentiveKit.MessageCenterViewModel.Message.SentStatus, b: ApptentiveKit.MessageCenterViewModel.Message.SentStatus) -> Swift.Bool
-      public func encode(to encoder: any Swift.Encoder) throws
-      public func hash(into hasher: inout Swift.Hasher)
-      public var hashValue: Swift.Int {
+      public static func == (a: ApptentiveKit::MessageCenterViewModel.ApptentiveKit::Message.ApptentiveKit::SentStatus, b: ApptentiveKit::MessageCenterViewModel.ApptentiveKit::Message.ApptentiveKit::SentStatus) -> Swift::Bool
+      public func encode(to encoder: any Swift::Encoder) throws
+      public func hash(into hasher: inout Swift::Hasher)
+      public var hashValue: Swift::Int {
         get
       }
-      public init(from decoder: any Swift.Decoder) throws
+      public init(from decoder: any Swift::Decoder) throws
     }
-    public enum ReadStatus : Swift.Codable, Swift.Equatable {
+    public enum ReadStatus : Swift::Codable, Swift::Equatable {
       case read
-      case unread(messageID: Swift.String?)
-      public static func == (a: ApptentiveKit.MessageCenterViewModel.Message.ReadStatus, b: ApptentiveKit.MessageCenterViewModel.Message.ReadStatus) -> Swift.Bool
-      public func encode(to encoder: any Swift.Encoder) throws
-      public init(from decoder: any Swift.Decoder) throws
+      case unread(messageID: Swift::String?)
+      public static func == (a: ApptentiveKit::MessageCenterViewModel.ApptentiveKit::Message.ApptentiveKit::ReadStatus, b: ApptentiveKit::MessageCenterViewModel.ApptentiveKit::Message.ApptentiveKit::ReadStatus) -> Swift::Bool
+      public func encode(to encoder: any Swift::Encoder) throws
+      public init(from decoder: any Swift::Decoder) throws
     }
-    public struct Sender : Swift.Equatable {
-      public static func == (a: ApptentiveKit.MessageCenterViewModel.Message.Sender, b: ApptentiveKit.MessageCenterViewModel.Message.Sender) -> Swift.Bool
+    public struct Sender : Swift::Equatable {
+      public static func == (a: ApptentiveKit::MessageCenterViewModel.ApptentiveKit::Message.ApptentiveKit::Sender, b: ApptentiveKit::MessageCenterViewModel.ApptentiveKit::Message.ApptentiveKit::Sender) -> Swift::Bool
     }
-    @objc @_hasMissingDesignatedInitializers public class Attachment : ObjectiveC.NSObject, QuickLook.QLPreviewItem {
-      final public let fileExtension: Swift.String?
-      #if compiler(>=5.3) && $NonescapableTypes
-      public var thumbnail: UIKit.UIImage? {
+    @objc @_hasMissingDesignatedInitializers public class Attachment : ObjectiveC::NSObject, QuickLook::QLPreviewItem {
+      final public let fileExtension: Swift::String?
+      public var thumbnail: UIKit::UIImage? {
         get
       }
-      #endif
-      public var downloadProgress: Swift.Float
-      public var localURL: Foundation.URL?
-      public var displayName: Swift.String {
+      public var downloadProgress: Swift::Float
+      public var localURL: Foundation::URL?
+      public var displayName: Swift::String {
         get
       }
-      #if compiler(>=5.3) && $NonescapableTypes
-      @objc public var previewItemURL: Foundation.URL? {
+      @objc public var previewItemURL: Foundation::URL? {
         @objc get
       }
-      #endif
-      #if compiler(>=5.3) && $NonescapableTypes
-      @objc public var previewItemTitle: Swift.String? {
+      @objc public var previewItemTitle: Swift::String? {
         @objc get
       }
-      #endif
-      #if compiler(>=5.3) && $NonescapableTypes
-      @objc override dynamic public var accessibilityLabel: Swift.String? {
+      @objc override dynamic public var accessibilityLabel: Swift::String? {
         @objc get
         @objc set
       }
-      #endif
-      public var removeButtonAccessibilityLabel: Swift.String {
+      public var removeButtonAccessibilityLabel: Swift::String {
         get
       }
-      public var viewButtonAccessibilityLabel: Swift.String {
+      public var viewButtonAccessibilityLabel: Swift::String {
         get
       }
       @objc deinit
@@ -190,196 +179,177 @@ extension ApptentiveKit.MessageCenterViewModel {
     @objc deinit
   }
 }
-extension ApptentiveKit.Apptentive : @preconcurrency UserNotifications.UNUserNotificationCenterDelegate {
-  @objc @_Concurrency.MainActor final public func setRemoteNotificationDeviceToken(_ tokenData: Foundation.Data)
-  @objc @_Concurrency.MainActor final public func didReceiveRemoteNotification(_ userInfo: [Swift.AnyHashable : Any], fetchCompletionHandler completionHandler: @escaping @Sendable (UIKit.UIBackgroundFetchResult) -> Swift.Void) -> Swift.Bool
-  @objc @_Concurrency.MainActor final public func didReceveUserNotificationResponse(_ response: UserNotifications.UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Swift.Void) -> Swift.Bool
-  @objc @_Concurrency.MainActor final public func willPresent(_ notification: UserNotifications.UNNotification, withCompletionHandler completionHandler: @escaping (UserNotifications.UNNotificationPresentationOptions) -> Swift.Void) -> Swift.Bool
-  @_Concurrency.MainActor @objc final public func userNotificationCenter(_ center: UserNotifications.UNUserNotificationCenter, willPresent notification: UserNotifications.UNNotification, withCompletionHandler completionHandler: @escaping @Sendable (UserNotifications.UNNotificationPresentationOptions) -> Swift.Void)
-  @_Concurrency.MainActor @objc final public func userNotificationCenter(_ center: UserNotifications.UNUserNotificationCenter, didReceive response: UserNotifications.UNNotificationResponse, withCompletionHandler completionHandler: @escaping @Sendable () -> Swift.Void)
+extension ApptentiveKit::Apptentive : @preconcurrency UserNotifications::UNUserNotificationCenterDelegate {
+  @objc nonisolated final public func setRemoteNotificationDeviceToken(_ tokenData: Foundation::Data)
+  @objc nonisolated final public func didReceiveRemoteNotification(_ userInfo: [Swift::AnyHashable : Any], fetchCompletionHandler completionHandler: @escaping @Sendable (UIKit::UIBackgroundFetchResult) -> Swift::Void) -> Swift::Bool
+  @objc nonisolated final public func didReceveUserNotificationResponse(_ response: UserNotifications::UNNotificationResponse, withCompletionHandler completionHandler: @escaping @Sendable () -> Swift::Void) -> Swift::Bool
+  @objc nonisolated final public func willPresent(_ notification: UserNotifications::UNNotification, withCompletionHandler completionHandler: @escaping @Sendable (UserNotifications::UNNotificationPresentationOptions) -> Swift::Void) -> Swift::Bool
+  @_Concurrency::MainActor @objc final public func userNotificationCenter(_ center: UserNotifications::UNUserNotificationCenter, willPresent notification: UserNotifications::UNNotification, withCompletionHandler completionHandler: @escaping @Sendable (UserNotifications::UNNotificationPresentationOptions) -> Swift::Void)
+  @_Concurrency::MainActor @objc final public func userNotificationCenter(_ center: UserNotifications::UNUserNotificationCenter, didReceive response: UserNotifications::UNNotificationResponse, withCompletionHandler completionHandler: @escaping @Sendable () -> Swift::Void)
 }
-extension ApptentiveKit.SurveyViewModel {
-  @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @_Concurrency.MainActor public class ChoiceQuestion : ApptentiveKit.SurveyViewModel.Question {
-    @_Concurrency.MainActor final public let choices: [ApptentiveKit.SurveyViewModel.ChoiceQuestion.Choice]
-    @_Concurrency.MainActor public func toggleChoice(at index: Swift.Int)
-    @_Concurrency.MainActor public var selectionStyle: ApptentiveKit.SurveyViewModel.ChoiceQuestion.SelectionStyle {
+extension ApptentiveKit::SurveyViewModel {
+  @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @_Concurrency::MainActor public class ChoiceQuestion : ApptentiveKit::SurveyViewModel.ApptentiveKit::Question {
+    @_Concurrency::MainActor final public let choices: [ApptentiveKit::SurveyViewModel.ApptentiveKit::ChoiceQuestion.ApptentiveKit::Choice]
+    @_Concurrency::MainActor public func toggleChoice(at index: Swift::Int)
+    @_Concurrency::MainActor public var selectionStyle: ApptentiveKit::SurveyViewModel.ApptentiveKit::ChoiceQuestion.ApptentiveKit::SelectionStyle {
       get
     }
     public enum SelectionStyle {
       case checkbox
       case radioButton
-      public static func == (a: ApptentiveKit.SurveyViewModel.ChoiceQuestion.SelectionStyle, b: ApptentiveKit.SurveyViewModel.ChoiceQuestion.SelectionStyle) -> Swift.Bool
-      public func hash(into hasher: inout Swift.Hasher)
-      public var hashValue: Swift.Int {
+      public static func == (a: ApptentiveKit::SurveyViewModel.ApptentiveKit::ChoiceQuestion.ApptentiveKit::SelectionStyle, b: ApptentiveKit::SurveyViewModel.ApptentiveKit::ChoiceQuestion.ApptentiveKit::SelectionStyle) -> Swift::Bool
+      public func hash(into hasher: inout Swift::Hasher)
+      public var hashValue: Swift::Int {
         get
       }
     }
-    @_hasMissingDesignatedInitializers @_Concurrency.MainActor public class Choice {
-      @_Concurrency.MainActor final public let label: Foundation.AttributedString
-      @_Concurrency.MainActor final public let placeholderText: Swift.String?
-      @_Concurrency.MainActor final public let supportsOther: Swift.Bool
-      @_Concurrency.MainActor public var isSelected: Swift.Bool {
+    @_hasMissingDesignatedInitializers @_Concurrency::MainActor public class Choice : Combine::ObservableObject {
+      @_Concurrency::MainActor final public let label: Foundation::AttributedString
+      @_Concurrency::MainActor final public let placeholderText: Swift::String?
+      @_Concurrency::MainActor final public let supportsOther: Swift::Bool
+      @Combine::Published<Swift::Bool> @_projectedValueProperty($isSelected) @_Concurrency::MainActor public var isSelected: Swift::Bool {
         get
       }
-      @_Concurrency.MainActor public var isMarkedAsInvalid: Swift.Bool {
+      @_Concurrency::MainActor public var $isSelected: Combine::Published<Swift::Bool>.Combine::Publisher {
         get
       }
-      @_Concurrency.MainActor public var value: Swift.String? {
+      @Combine::Published<Swift::Bool> @_projectedValueProperty($isMarkedAsInvalid) @_Concurrency::MainActor public var isMarkedAsInvalid: Swift::Bool {
         get
+      }
+      @_Concurrency::MainActor public var $isMarkedAsInvalid: Combine::Published<Swift::Bool>.Combine::Publisher {
+        get
+      }
+      @Combine::Published<Swift::String?> @_projectedValueProperty($value) @_Concurrency::MainActor public var value: Swift::String? {
+        get
+        @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
         set
       }
+      @_Concurrency::MainActor public var $value: Combine::Published<Swift::String?>.Combine::Publisher {
+        get
+        @available(macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, *)
+        set
+      }
+      public typealias ObjectWillChangePublisher = Combine::ObservableObjectPublisher
       @objc deinit
     }
     @objc deinit
   }
 }
-extension os.Logger {
-  public static let `default`: os.Logger
-  public static let engagement: os.Logger
-  public static let interaction: os.Logger
-  public static let network: os.Logger
-  public static let payload: os.Logger
-  public static let targeting: os.Logger
-  public static let messages: os.Logger
-  public static let attachments: os.Logger
-  public static let resources: os.Logger
+extension os::Logger {
+  public static let `default`: os::Logger
+  public static let engagement: os::Logger
+  public static let interaction: os::Logger
+  public static let network: os::Logger
+  public static let payload: os::Logger
+  public static let targeting: os::Logger
+  public static let messages: os::Logger
+  public static let attachments: os::Logger
+  public static let resources: os::Logger
 }
 @objc public protocol ApptentiveDelegate {
-  @objc func authenticationDidFail(with error: any Swift.Error)
+  @objc func authenticationDidFail(with error: any Swift::Error)
 }
-@objc @_hasMissingDesignatedInitializers @_Concurrency.MainActor final public class Apptentive : ObjectiveC.NSObject {
-  @objc @_Concurrency.MainActor public static let shared: ApptentiveKit.Apptentive
-  @objc @_Concurrency.MainActor weak final public var delegate: (any ApptentiveKit.ApptentiveDelegate)?
-  @_Concurrency.MainActor final public var interactionPresenter: ApptentiveKit.InteractionPresenter {
+@objc @_hasMissingDesignatedInitializers @_Concurrency::MainActor final public class Apptentive : ObjectiveC::NSObject {
+  @objc @_Concurrency::MainActor public static let shared: ApptentiveKit::Apptentive
+  @objc @_Concurrency::MainActor weak final public var delegate: (any ApptentiveKit::ApptentiveDelegate)?
+  @_Concurrency::MainActor final public var interactionPresenter: ApptentiveKit::InteractionPresenter {
     get
     set
   }
-  @objc @_Concurrency.MainActor final public var theme: ApptentiveKit.Apptentive.UITheme
-  @objc @_Concurrency.MainActor final public var shouldUseSecureTokenStorage: Swift.Bool
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc @ApptentiveKit.Apptentive.BackendSync @_Concurrency.MainActor final public var personName: Swift.String? {
+  @objc @_Concurrency::MainActor final public var theme: ApptentiveKit::Apptentive.ApptentiveKit::UITheme
+  @objc @_Concurrency::MainActor final public var shouldUseSecureTokenStorage: Swift::Bool
+  @_Concurrency::MainActor @objc @ApptentiveKit::Apptentive.ApptentiveKit::BackendSync final public var personName: Swift::String? {
     @objc get
     @objc set
     _modify
   }
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc @ApptentiveKit.Apptentive.BackendSync @_Concurrency.MainActor final public var personEmailAddress: Swift.String? {
+  @_Concurrency::MainActor @objc @ApptentiveKit::Apptentive.ApptentiveKit::BackendSync final public var personEmailAddress: Swift::String? {
     @objc get
     @objc set
     _modify
   }
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc @ApptentiveKit.Apptentive.BackendSync @_Concurrency.MainActor final public var mParticleID: Swift.String? {
+  @_Concurrency::MainActor @objc @ApptentiveKit::Apptentive.ApptentiveKit::BackendSync final public var mParticleID: Swift::String? {
     @objc get
     @objc set
     _modify
   }
-  #endif
-  @ApptentiveKit.Apptentive.BackendSync @_Concurrency.MainActor final public var personCustomData: ApptentiveKit.CustomData {
+  @_Concurrency::MainActor @ApptentiveKit::Apptentive.ApptentiveKit::BackendSync final public var personCustomData: ApptentiveKit::CustomData {
     get
     set
     _modify
   }
-  @ApptentiveKit.Apptentive.BackendSync @_Concurrency.MainActor final public var deviceCustomData: ApptentiveKit.CustomData {
+  @_Concurrency::MainActor @ApptentiveKit::Apptentive.ApptentiveKit::BackendSync final public var deviceCustomData: ApptentiveKit::CustomData {
     get
     set
     _modify
   }
-  @objc @_Concurrency.MainActor dynamic final public var unreadMessageCount: Swift.Int
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc @ApptentiveKit.Apptentive.BackendSync @_Concurrency.MainActor final public var distributionName: Swift.String? {
+  @objc @_Concurrency::MainActor dynamic final public var unreadMessageCount: Swift::Int
+  @_Concurrency::MainActor @objc @ApptentiveKit::Apptentive.ApptentiveKit::BackendSync final public var distributionName: Swift::String? {
     @objc get
     @objc set
     _modify
   }
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc @ApptentiveKit.Apptentive.BackendSync @_Concurrency.MainActor final public var distributionVersion: Swift.String? {
+  @_Concurrency::MainActor @objc @ApptentiveKit::Apptentive.ApptentiveKit::BackendSync final public var distributionVersion: Swift::String? {
     @objc get
     @objc set
     _modify
   }
-  #endif
-  @objc public enum UITheme : Swift.Int, Swift.Sendable {
+  @objc public enum UITheme : Swift::Int, Swift::Sendable {
     case apptentive = 1
     case customerOnly = 2
     case customerBasedOnApptentive = 3
     case none = 0
-    #if compiler(>=5.3) && $NonescapableTypes
-    public init?(rawValue: Swift.Int)
-    #endif
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
-  public struct AppCredentials : Swift.Codable, Swift.Equatable, Swift.Sendable {
-    public let key: Swift.String
-    public let signature: Swift.String
-    public init(key: Swift.String, signature: Swift.String)
-    public static func == (a: ApptentiveKit.Apptentive.AppCredentials, b: ApptentiveKit.Apptentive.AppCredentials) -> Swift.Bool
-    public func encode(to encoder: any Swift.Encoder) throws
-    public init(from decoder: any Swift.Decoder) throws
+  public struct AppCredentials : Swift::Codable, Swift::Equatable, Swift::Sendable {
+    public let key: Swift::String
+    public let signature: Swift::String
+    public init(key: Swift::String, signature: Swift::String)
+    public static func == (a: ApptentiveKit::Apptentive.ApptentiveKit::AppCredentials, b: ApptentiveKit::Apptentive.ApptentiveKit::AppCredentials) -> Swift::Bool
+    public func encode(to encoder: any Swift::Encoder) throws
+    public init(from decoder: any Swift::Decoder) throws
   }
-  public enum Region : Swift.String, Swift.Sendable {
-    case us
-    case eu
+  public enum Region : Swift::String, Swift::Sendable {
     case au
-    #if compiler(>=5.3) && $NonescapableTypes
-    public init?(rawValue: Swift.String)
-    #endif
-    public typealias RawValue = Swift.String
-    public var rawValue: Swift.String {
+    case ca
+    case eu
+    case us
+    public init?(rawValue: Swift::String)
+    public typealias RawValue = Swift::String
+    public var rawValue: Swift::String {
       get
     }
   }
-  public struct Environment : Swift.Sendable {
-    public init(_ template: @escaping @Sendable (Swift.String, ApptentiveKit.Apptentive.Region) -> Swift.String)
-    public static let production: ApptentiveKit.Apptentive.Environment
-    public static func custom(_ url: Foundation.URL) -> ApptentiveKit.Apptentive.Environment
+  public struct Environment : Swift::Sendable {
+    public init(_ template: @escaping @Sendable (Swift::String, ApptentiveKit::Apptentive.ApptentiveKit::Region) -> Swift::String)
+    public static let production: ApptentiveKit::Apptentive.ApptentiveKit::Environment
+    public static func custom(_ url: Foundation::URL) -> ApptentiveKit::Apptentive.ApptentiveKit::Environment
   }
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor final public func register(with credentials: ApptentiveKit.Apptentive.AppCredentials, region: ApptentiveKit.Apptentive.Region = .us, environment: ApptentiveKit.Apptentive.Environment = .production, completion: (@Sendable (Swift.Result<Swift.Void, any Swift.Error>) -> Swift.Void)? = nil)
-  #endif
-  nonisolated final public func register(with credentials: ApptentiveKit.Apptentive.AppCredentials, region: ApptentiveKit.Apptentive.Region = .us, environment: ApptentiveKit.Apptentive.Environment = .production) async throws
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor final public func engage(event: ApptentiveKit.Event, from viewController: UIKit.UIViewController? = nil, completion: (@Sendable (Swift.Result<Swift.Bool, any Swift.Error>) -> Swift.Void)? = nil)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  nonisolated final public func engage(event: ApptentiveKit.Event, from viewController: UIKit.UIViewController? = nil) async throws -> Swift.Bool
-  #endif
-  @_Concurrency.MainActor final public func dismissAllInteractions(animated: Swift.Bool)
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor final public func presentMessageCenter(from viewController: UIKit.UIViewController?, with customData: ApptentiveKit.CustomData? = nil, completion: (@Sendable (Swift.Result<Swift.Bool, any Swift.Error>) -> Swift.Void)? = nil)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  nonisolated final public func presentMessageCenter(from viewController: UIKit.UIViewController?, with customData: ApptentiveKit.CustomData? = nil) async throws -> Swift.Bool
-  #endif
-  @objc(sendAttachmentText:) nonisolated final public func sendAttachment(_ text: Swift.String)
-  @objc(sendAttachmentImage:) nonisolated final public func sendAttachment(_ image: UIKit.UIImage)
-  @objc(sendAttachmentFile:withMimeType:) nonisolated final public func sendAttachment(_ fileData: Foundation.Data, mediaType: Swift.String)
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor final public func canShowInteraction(event: ApptentiveKit.Event, completion: (@Sendable (Swift.Result<Swift.Bool, any Swift.Error>) -> Swift.Void)? = nil)
-  #endif
-  nonisolated final public func canShowInteraction(event: ApptentiveKit.Event) async throws -> Swift.Bool
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor final public func canShowMessageCenter(completion: (@Sendable (Swift.Result<Swift.Bool, any Swift.Error>) -> Swift.Void)? = nil)
-  #endif
-  nonisolated final public func canShowMessageCenter() async throws -> Swift.Bool
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor final public func logIn(with token: Swift.String, completion: @escaping @Sendable (Swift.Result<Swift.Void, any Swift.Error>) -> Swift.Void)
-  #endif
-  nonisolated final public func logIn(with token: Swift.String) async throws
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor final public func logOut(completion: (@Sendable (Swift.Result<Swift.Void, any Swift.Error>) -> Swift.Void)?)
-  #endif
+  nonisolated final public func register(with credentials: ApptentiveKit::Apptentive.ApptentiveKit::AppCredentials, region: ApptentiveKit::Apptentive.ApptentiveKit::Region = .us, environment: ApptentiveKit::Apptentive.ApptentiveKit::Environment = .production, completion: (@Sendable (Swift::Result<Swift::Void, any Swift::Error>) -> Swift::Void)? = nil)
+  nonisolated final public func register(with credentials: ApptentiveKit::Apptentive.ApptentiveKit::AppCredentials, region: ApptentiveKit::Apptentive.ApptentiveKit::Region = .us, environment: ApptentiveKit::Apptentive.ApptentiveKit::Environment = .production) async throws
+  nonisolated final public func engage(event: ApptentiveKit::Event, from viewController: UIKit::UIViewController? = nil, completion: (@Sendable (Swift::Result<Swift::Bool, any Swift::Error>) -> Swift::Void)? = nil)
+  nonisolated final public func engage(event: ApptentiveKit::Event, from viewController: UIKit::UIViewController? = nil) async throws -> Swift::Bool
+  nonisolated final public func excludeEventsFromRateLimit(_ events: [ApptentiveKit::Event])
+  nonisolated final public func dismissAllInteractions(animated: Swift::Bool)
+  nonisolated final public func presentMessageCenter(from viewController: UIKit::UIViewController?, with customData: ApptentiveKit::CustomData? = nil, completion: (@Sendable (Swift::Result<Swift::Bool, any Swift::Error>) -> Swift::Void)? = nil)
+  nonisolated final public func presentMessageCenter(from viewController: UIKit::UIViewController?, with customData: ApptentiveKit::CustomData? = nil) async throws -> Swift::Bool
+  @objc(sendAttachmentText:) nonisolated final public func sendAttachment(_ text: Swift::String)
+  @objc(sendAttachmentImage:) nonisolated final public func sendAttachment(_ image: UIKit::UIImage)
+  @objc(sendAttachmentFile:withMimeType:) nonisolated final public func sendAttachment(_ fileData: Foundation::Data, mediaType: Swift::String)
+  nonisolated final public func canShowInteraction(event: ApptentiveKit::Event, completion: (@Sendable (Swift::Result<Swift::Bool, any Swift::Error>) -> Swift::Void)? = nil)
+  nonisolated final public func canShowInteraction(event: ApptentiveKit::Event) async throws -> Swift::Bool
+  nonisolated final public func canShowMessageCenter(completion: (@Sendable (Swift::Result<Swift::Bool, any Swift::Error>) -> Swift::Void)? = nil)
+  nonisolated final public func canShowMessageCenter() async throws -> Swift::Bool
+  nonisolated final public func logIn(with token: Swift::String, completion: @escaping @Sendable (Swift::Result<Swift::Void, any Swift::Error>) -> Swift::Void)
+  nonisolated final public func logIn(with token: Swift::String) async throws
+  nonisolated final public func logOut(completion: (@Sendable (Swift::Result<Swift::Void, any Swift::Error>) -> Swift::Void)?)
   nonisolated final public func logOut() async throws
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor final public func updateToken(_ token: Swift.String, completion: (@Sendable (Swift.Result<Swift.Void, any Swift.Error>) -> Swift.Void)? = nil)
-  #endif
-  nonisolated final public func updateToken(_ token: Swift.String) async throws
+  nonisolated final public func updateToken(_ token: Swift::String, completion: (@Sendable (Swift::Result<Swift::Void, any Swift::Error>) -> Swift::Void)? = nil)
+  nonisolated final public func updateToken(_ token: Swift::String) async throws
   @propertyWrapper public struct BackendSync<T> {
     public var wrappedValue: T {
       get
@@ -388,14 +358,14 @@ extension os.Logger {
   }
   @objc deinit
 }
-public enum ApptentiveError : Swift.Error, Foundation.LocalizedError, Swift.Equatable {
+public enum ApptentiveError : Swift::Error, Foundation::LocalizedError, Swift::Equatable {
   case internalInconsistency
   case invalidCustomDataType
   case fileExistsAtContainerDirectoryPath
   case unsupportedBackendStateTransition
   case emptyEventName
   case notLoggedIn
-  case alreadyLoggedIn(subject: Swift.String, id: Swift.String)
+  case alreadyLoggedIn(subject: Swift::String, id: Swift::String)
   case loginCalledBeforeRegister
   case activeConversationPending
   case missingSubClaim
@@ -403,17 +373,15 @@ public enum ApptentiveError : Swift.Error, Foundation.LocalizedError, Swift.Equa
   case invalidEncryptionKey
   case invalidAppCredentials
   case noActiveConversation
-  case authenticationFailed(reason: ApptentiveKit.AuthenticationFailureReason?, responseString: Swift.String?)
+  case authenticationFailed(reason: ApptentiveKit::AuthenticationFailureReason?, responseString: Swift::String?)
   case resourceNotDecodableAsImage
-  case interactionExceededRateLimit(count: Swift.Int, limit: Swift.Int)
-  #if compiler(>=5.3) && $NonescapableTypes
-  public var errorDescription: Swift.String? {
+  case interactionExceededRateLimit(count: Swift::Int, limit: Swift::Int)
+  public var errorDescription: Swift::String? {
     get
   }
-  #endif
-  public static func == (a: ApptentiveKit.ApptentiveError, b: ApptentiveKit.ApptentiveError) -> Swift.Bool
+  public static func == (a: ApptentiveKit::ApptentiveError, b: ApptentiveKit::ApptentiveError) -> Swift::Bool
 }
-public enum AuthenticationFailureReason : Swift.String, Swift.Codable, Swift.Sendable {
+public enum AuthenticationFailureReason : Swift::String, Swift::Codable, Swift::Sendable {
   case invalidAlgorithm
   case malformedToken
   case invalidToken
@@ -425,294 +393,376 @@ public enum AuthenticationFailureReason : Swift.String, Swift.Codable, Swift.Sen
   case missingAppKey
   case missingAppSignature
   case invalidKeySignaturePair
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.String)
-  #endif
-  public typealias RawValue = Swift.String
-  public var rawValue: Swift.String {
+  public init?(rawValue: Swift::String)
+  public typealias RawValue = Swift::String
+  public var rawValue: Swift::String {
     get
   }
 }
-nonisolated(unsafe) public var apptentiveAssertionHandler: (_ message: @autoclosure () -> Swift.String, _ file: Swift.StaticString, _ line: Swift.UInt) -> ()
-public protocol CustomDataCompatible : Swift.Sendable {
+nonisolated(unsafe) public var apptentiveAssertionHandler: (_ message: @autoclosure () -> Swift::String, _ file: Swift::StaticString, _ line: Swift::UInt) -> ()
+@_Concurrency::MainActor extension SwiftUICore::Color {
+  @_Concurrency::MainActor public static var apptentiveTint: SwiftUICore::Color
+  @_Concurrency::MainActor public static var apptentiveError: SwiftUICore::Color
+  @_Concurrency::MainActor public static var apptentiveSurveyIntroduction: SwiftUICore::Color
+  @_Concurrency::MainActor public static var apptentiveQuestionLabel: SwiftUICore::Color
+  @_Concurrency::MainActor public static var apptentiveInstructionsLabel: SwiftUICore::Color
+  @_Concurrency::MainActor public static var apptentiveChoiceLabel: SwiftUICore::Color
+  @_Concurrency::MainActor public static var apptentiveImageNotSelected: SwiftUICore::Color
+  @_Concurrency::MainActor public static var apptentiveImageSelected: SwiftUICore::Color
+  @_Concurrency::MainActor public static var apptentiveMinMaxLabel: SwiftUICore::Color
+  @_Concurrency::MainActor public static var apptentiveDisclaimerLabel: SwiftUICore::Color
+  @_Concurrency::MainActor public static var apptentiveSubmitStatusLabel: SwiftUICore::Color
+  @_Concurrency::MainActor public static var apptentiveTermsOfServiceLabel: SwiftUICore::Color
+  @_Concurrency::MainActor public static var apptentiveMessageLabelInbound: SwiftUICore::Color {
+    get
+  }
+  @_Concurrency::MainActor public static var apptentiveMessageLabelOutbound: SwiftUICore::Color {
+    get
+  }
+  @_Concurrency::MainActor public static var apptentiveMessageBubbleOutbound: SwiftUICore::Color {
+    get
+  }
+  @_Concurrency::MainActor public static var apptentiveMessageBubbleInbound: SwiftUICore::Color {
+    get
+  }
+  @_Concurrency::MainActor public static var apptentiveMessageCenterTextInput: SwiftUICore::Color {
+    get
+  }
+  @_Concurrency::MainActor public static var apptentiveMessageCenterTextInputPlaceholder: SwiftUICore::Color {
+    get
+  }
+  @_Concurrency::MainActor public static var apptentiveMessageCenterGreetingTitle: SwiftUICore::Color {
+    get
+  }
+  @_Concurrency::MainActor public static var apptentiveTextInputBackground: SwiftUICore::Color {
+    get
+  }
+  @_Concurrency::MainActor public static var apptentiveMessageCenterTextInputBackground: SwiftUICore::Color {
+    get
+  }
+  @_Concurrency::MainActor public static var apptentiveMessageCenterComposeBoxSeparator: SwiftUICore::Color {
+    get
+  }
+  @_Concurrency::MainActor public static var apptentiveMessageCenterTextInputBorder: SwiftUICore::Color {
+    get
+  }
 }
-extension Swift.String : ApptentiveKit.CustomDataCompatible {
+@_Concurrency::MainActor extension SwiftUICore::Font {
+  @_Concurrency::MainActor public static var apptentiveSurveyIntroductionLabel: SwiftUICore::Font
+  @_Concurrency::MainActor public static var apptentiveQuestionLabel: SwiftUICore::Font
+  @_Concurrency::MainActor public static var apptentiveInstructionsLabel: SwiftUICore::Font
+  @_Concurrency::MainActor public static var apptentiveChoiceLabel: SwiftUICore::Font
+  @_Concurrency::MainActor public static var apptentiveMinMaxLabel: SwiftUICore::Font
+  @_Concurrency::MainActor public static var apptentiveDisclaimerLabel: SwiftUICore::Font
+  @_Concurrency::MainActor public static var apptentiveTextInput: SwiftUICore::Font
+  @_Concurrency::MainActor public static var apptentiveSubmitButtonTitle: SwiftUICore::Font
+  @_Concurrency::MainActor public static var apptentiveSubmitStatusLabel: SwiftUICore::Font
+  @_Concurrency::MainActor public static var apptentiveTermsOfServiceLabel: SwiftUICore::Font
+  @_Concurrency::MainActor public static var apptentiveMessageCenterTextInput: SwiftUICore::Font {
+    get
+  }
+  @_Concurrency::MainActor public static var apptentiveMessageCenterTextInputPlaceholder: SwiftUICore::Font {
+    get
+  }
+  @_Concurrency::MainActor public static var apptentiveMessageCenterGreetingTitle: SwiftUICore::Font {
+    get
+  }
 }
-extension Swift.Double : ApptentiveKit.CustomDataCompatible {
+@_Concurrency::MainActor extension SwiftUICore::Image {
+  @_Concurrency::MainActor public static var apptentiveMessageAttachmentButton: SwiftUICore::Image {
+    get
+  }
+  @_Concurrency::MainActor public static var apptentiveMessageSendButton: SwiftUICore::Image {
+    get
+  }
+  @_Concurrency::MainActor public static var apptentiveRadioButton: SwiftUICore::Image
+  @_Concurrency::MainActor public static var apptentiveCheckbox: SwiftUICore::Image
+  @_Concurrency::MainActor public static var apptentiveRadioButtonSelected: SwiftUICore::Image
+  @_Concurrency::MainActor public static var apptentiveCheckboxSelected: SwiftUICore::Image
+  @_Concurrency::MainActor public static var apptentiveSentMessageBubble: SwiftUICore::Image
+  @_Concurrency::MainActor public static var apptentiveReceivedMessageBubble: SwiftUICore::Image
+  @_Concurrency::MainActor public static var apptentiveAttachmentPlaceholder: SwiftUICore::Image
 }
-extension Swift.Float : ApptentiveKit.CustomDataCompatible {
+public protocol CustomDataCompatible : Swift::Sendable {
 }
-extension Swift.Int : ApptentiveKit.CustomDataCompatible {
+extension Swift::String : ApptentiveKit::CustomDataCompatible {
 }
-extension Swift.Bool : ApptentiveKit.CustomDataCompatible {
+extension Swift::Double : ApptentiveKit::CustomDataCompatible {
 }
-public struct CustomData : Swift.Equatable, Swift.Codable, Swift.Sendable {
+extension Swift::Float : ApptentiveKit::CustomDataCompatible {
+}
+extension Swift::Int : ApptentiveKit::CustomDataCompatible {
+}
+extension Swift::Bool : ApptentiveKit::CustomDataCompatible {
+}
+public struct CustomData : Swift::Equatable, Swift::Codable, Swift::Sendable {
   public init()
-  #if compiler(>=5.3) && $NonescapableTypes
-  public subscript(key: Swift.String) -> (any ApptentiveKit.CustomDataCompatible)? {
+  public subscript(key: Swift::String) -> (any ApptentiveKit::CustomDataCompatible)? {
     get
     set
   }
-  #endif
-  public var keys: Swift.Dictionary<Swift.String, any ApptentiveKit.CustomDataCompatible>.Keys {
+  public var keys: Swift::Dictionary<Swift::String, any ApptentiveKit::CustomDataCompatible>.Swift::Keys {
     get
   }
-  public func encode(to encoder: any Swift.Encoder) throws
-  public init(from decoder: any Swift.Decoder) throws
-  public static func == (lhs: ApptentiveKit.CustomData, rhs: ApptentiveKit.CustomData) -> Swift.Bool
+  public func encode(to encoder: any Swift::Encoder) throws
+  public init(from decoder: any Swift::Decoder) throws
+  public static func == (lhs: ApptentiveKit::CustomData, rhs: ApptentiveKit::CustomData) -> Swift::Bool
 }
-@_Concurrency.MainActor public protocol SurveyViewModelDelegate : AnyObject {
-  @_Concurrency.MainActor func surveyViewModelDidFinish(_ viewModel: ApptentiveKit.SurveyViewModel)
-  @_Concurrency.MainActor func surveyViewModelValidationDidChange(_ viewModel: ApptentiveKit.SurveyViewModel)
-  @_Concurrency.MainActor func surveyViewModelSelectionDidChange(_ viewModel: ApptentiveKit.SurveyViewModel)
-  @_Concurrency.MainActor func surveyViewModelPageWillChange(_ viewModel: ApptentiveKit.SurveyViewModel)
-  @_Concurrency.MainActor func surveyViewModelPageDidChange(_ viewModel: ApptentiveKit.SurveyViewModel)
+@_Concurrency::MainActor public protocol SurveyViewModelDelegate : AnyObject {
+  @_Concurrency::MainActor func surveyViewModelDidFinish(_ viewModel: ApptentiveKit::SurveyViewModel)
+  @_Concurrency::MainActor func surveyViewModelValidationDidChange(_ viewModel: ApptentiveKit::SurveyViewModel)
+  @_Concurrency::MainActor func surveyViewModelSelectionDidChange(_ viewModel: ApptentiveKit::SurveyViewModel)
+  @_Concurrency::MainActor func surveyViewModelPageWillChange(_ viewModel: ApptentiveKit::SurveyViewModel)
+  @_Concurrency::MainActor func surveyViewModelPageDidChange(_ viewModel: ApptentiveKit::SurveyViewModel)
 }
-@_hasMissingDesignatedInitializers @_Concurrency.MainActor public class SurveyViewModel {
-  @_Concurrency.MainActor final public let name: Swift.String?
-  @_Concurrency.MainActor final public let isRequired: Swift.Bool
-  @_Concurrency.MainActor final public let pageIndicatorSegmentCount: Swift.Int
-  @_Concurrency.MainActor final public let validationErrorMessage: Foundation.AttributedString
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor public var disclaimerText: Foundation.AttributedString? {
+@_hasMissingDesignatedInitializers @_Concurrency::MainActor public class SurveyViewModel : Combine::ObservableObject {
+  @_Concurrency::MainActor final public let name: Swift::String?
+  @_Concurrency::MainActor final public let isRequired: Swift::Bool
+  @_Concurrency::MainActor final public let pageIndicatorSegmentCount: Swift::Int
+  @_Concurrency::MainActor final public let validationErrorMessage: Foundation::AttributedString
+  @_Concurrency::MainActor public var disclaimerText: Foundation::AttributedString? {
     get
   }
-  #endif
   public struct TermsAndConditions {
   }
-  @_Concurrency.MainActor final public let termsAndConditions: ApptentiveKit.SurveyViewModel.TermsAndConditions?
+  @_Concurrency::MainActor final public let termsAndConditions: ApptentiveKit::SurveyViewModel.ApptentiveKit::TermsAndConditions?
   public struct CloseConfirmation {
   }
-  @_Concurrency.MainActor final public let closeConfirmation: ApptentiveKit.SurveyViewModel.CloseConfirmation
-  @_Concurrency.MainActor weak public var delegate: (any ApptentiveKit.SurveyViewModelDelegate)?
-  @_Concurrency.MainActor public var currentPage: ApptentiveKit.SurveyViewModel.Page {
+  @_Concurrency::MainActor final public let closeConfirmation: ApptentiveKit::SurveyViewModel.ApptentiveKit::CloseConfirmation
+  @_Concurrency::MainActor weak public var delegate: (any ApptentiveKit::SurveyViewModelDelegate)?
+  @_Concurrency::MainActor public var currentPage: ApptentiveKit::SurveyViewModel.ApptentiveKit::Page {
     get
   }
-  @_Concurrency.MainActor public var questions: [ApptentiveKit.SurveyViewModel.Question] {
+  @_Concurrency::MainActor public var questions: [ApptentiveKit::SurveyViewModel.ApptentiveKit::Question] {
     get
   }
-  @_Concurrency.MainActor public var isMarkedAsInvalid: Swift.Bool {
+  @_Concurrency::MainActor public var isMarkedAsInvalid: Swift::Bool {
     get
   }
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor public var thankYouMessage: Foundation.AttributedString? {
+  @_Concurrency::MainActor public var thankYouMessage: Foundation::AttributedString? {
     get
   }
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor public var introduction: Foundation.AttributedString? {
+  @_Concurrency::MainActor public var introduction: Foundation::AttributedString? {
     get
   }
-  #endif
-  @_Concurrency.MainActor public var advanceButtonText: Swift.String {
+  @_Concurrency::MainActor public var advanceButtonText: Swift::String {
     get
   }
-  @_Concurrency.MainActor public var invalidQuestionIndexes: Foundation.IndexSet {
+  @_Concurrency::MainActor public var invalidQuestionIndexes: Foundation::IndexSet {
     get
   }
-  @_Concurrency.MainActor public var surveyDidSendResponse: Swift.Bool
-  @_Concurrency.MainActor public var highlightFirstQuestionSegment: Swift.Bool
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor public func setValue(_ value: Swift.String?, for indexPath: Foundation.IndexPath)
-  #endif
-  @_Concurrency.MainActor public func selectValueFromRange(at indexPath: Foundation.IndexPath)
-  @_Concurrency.MainActor public func openTermsAndConditions()
-  @_Concurrency.MainActor public func advance() async
-  @_Concurrency.MainActor public var isValid: Swift.Bool {
+  @Combine::Published<Swift::Bool> @_projectedValueProperty($surveyDidSendResponse) @_Concurrency::MainActor public var surveyDidSendResponse: Swift::Bool {
+    get
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    set
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    _modify
+  }
+  @_Concurrency::MainActor public var $surveyDidSendResponse: Combine::Published<Swift::Bool>.Combine::Publisher {
+    get
+    @available(macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, *)
+    set
+  }
+  @Combine::Published<Swift::Int> @_projectedValueProperty($pageTransitionID) @_Concurrency::MainActor public var pageTransitionID: Swift::Int {
+    get
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    set
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    _modify
+  }
+  @_Concurrency::MainActor public var $pageTransitionID: Combine::Published<Swift::Int>.Combine::Publisher {
+    get
+    @available(macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, *)
+    set
+  }
+  @_Concurrency::MainActor public var isPaged: Swift::Bool {
+    get
+  }
+  @_Concurrency::MainActor public var highlightFirstQuestionSegment: Swift::Bool
+  @_Concurrency::MainActor public func setValue(_ value: Swift::String?, for indexPath: Foundation::IndexPath)
+  @_Concurrency::MainActor public func selectValueFromRange(at indexPath: Foundation::IndexPath)
+  @_Concurrency::MainActor public func openTermsAndConditions()
+  @_Concurrency::MainActor public func advance() async
+  @_Concurrency::MainActor public var isValid: Swift::Bool {
     get
   }
   public enum DisplayMode {
     case list
     case paged
-    public static func == (a: ApptentiveKit.SurveyViewModel.DisplayMode, b: ApptentiveKit.SurveyViewModel.DisplayMode) -> Swift.Bool
-    public func hash(into hasher: inout Swift.Hasher)
-    public var hashValue: Swift.Int {
+    public static func == (a: ApptentiveKit::SurveyViewModel.ApptentiveKit::DisplayMode, b: ApptentiveKit::SurveyViewModel.ApptentiveKit::DisplayMode) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
       get
     }
   }
-  @_Concurrency.MainActor public var displayMode: ApptentiveKit.SurveyViewModel.DisplayMode {
+  @_Concurrency::MainActor public var displayMode: ApptentiveKit::SurveyViewModel.ApptentiveKit::DisplayMode {
     get
   }
-  @_Concurrency.MainActor public var shouldConfirmCancel: Swift.Bool {
+  @_Concurrency::MainActor public var shouldConfirmCancel: Swift::Bool {
     get
   }
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor public var currentSelectedSegmentIndex: Swift.Int? {
+  @_Concurrency::MainActor public var currentSelectedSegmentIndex: Swift::Int? {
     get
   }
-  #endif
-  @_Concurrency.MainActor public var isIntroPage: Swift.Bool {
+  @_Concurrency::MainActor public var isIntroPage: Swift::Bool {
     get
   }
-  @_Concurrency.MainActor public var isSuccessPage: Swift.Bool {
+  @_Concurrency::MainActor public var isSuccessPage: Swift::Bool {
     get
   }
-  @_Concurrency.MainActor public func launch()
-  @_Concurrency.MainActor public func continuePartial()
-  @_Concurrency.MainActor public func cancel(partial: Swift.Bool)
+  @_Concurrency::MainActor public func launch()
+  @_Concurrency::MainActor public func continuePartial()
+  @_Concurrency::MainActor public func cancel(partial: Swift::Bool)
+  public typealias ObjectWillChangePublisher = Combine::ObservableObjectPublisher
   @objc deinit
 }
-extension ApptentiveKit.SurveyViewModel {
-  @_hasMissingDesignatedInitializers @_Concurrency.MainActor public class Page {
-    @_Concurrency.MainActor final public let id: Swift.String
-    @_Concurrency.MainActor final public let description: Foundation.AttributedString?
-    @_Concurrency.MainActor final public let disclaimer: Foundation.AttributedString?
-    @_Concurrency.MainActor final public let questions: [ApptentiveKit.SurveyViewModel.Question]
-    @_Concurrency.MainActor final public let advanceButtonLabel: Swift.String
-    @_Concurrency.MainActor final public let pageIndicatorValue: Swift.Int?
+extension ApptentiveKit::SurveyViewModel {
+  @_hasMissingDesignatedInitializers @_Concurrency::MainActor public class Page {
+    @_Concurrency::MainActor final public let id: Swift::String
+    @_Concurrency::MainActor final public let description: Foundation::AttributedString?
+    @_Concurrency::MainActor final public let disclaimer: Foundation::AttributedString?
+    @_Concurrency::MainActor final public let questions: [ApptentiveKit::SurveyViewModel.ApptentiveKit::Question]
+    @_Concurrency::MainActor final public let advanceButtonLabel: Swift::String
+    @_Concurrency::MainActor final public let pageIndicatorValue: Swift::Int?
     @objc deinit
   }
 }
-@_Concurrency.MainActor public protocol MessageCenterViewModelDelegate : AnyObject {
-  @_Concurrency.MainActor func messageCenterViewModelDidBeginUpdates(_: ApptentiveKit.MessageCenterViewModel)
-  @_Concurrency.MainActor func messageCenterViewModel(_: ApptentiveKit.MessageCenterViewModel, didInsertSectionsWith sectionIndexes: Foundation.IndexSet)
-  @_Concurrency.MainActor func messageCenterViewModel(_: ApptentiveKit.MessageCenterViewModel, didDeleteSectionsWith sectionIndexes: Foundation.IndexSet)
-  @_Concurrency.MainActor func messageCenterViewModel(_: ApptentiveKit.MessageCenterViewModel, didDeleteRowsAt indexPaths: [Foundation.IndexPath])
-  @_Concurrency.MainActor func messageCenterViewModel(_: ApptentiveKit.MessageCenterViewModel, didUpdateRowsAt indexPaths: [Foundation.IndexPath])
-  @_Concurrency.MainActor func messageCenterViewModel(_: ApptentiveKit.MessageCenterViewModel, didInsertRowsAt indexPaths: [Foundation.IndexPath])
-  @_Concurrency.MainActor func messageCenterViewModelDidEndUpdates(_: ApptentiveKit.MessageCenterViewModel)
-  @_Concurrency.MainActor func messageCenterViewModelMessageListDidLoad(_: ApptentiveKit.MessageCenterViewModel)
-  @_Concurrency.MainActor func messageCenterViewModelDraftMessageDidUpdate(_: ApptentiveKit.MessageCenterViewModel)
+@_Concurrency::MainActor public protocol MessageCenterViewModelDelegate : AnyObject {
+  @_Concurrency::MainActor func messageCenterViewModelDidBeginUpdates(_: ApptentiveKit::MessageCenterViewModel)
+  @_Concurrency::MainActor func messageCenterViewModel(_: ApptentiveKit::MessageCenterViewModel, didInsertSectionsWith sectionIndexes: Foundation::IndexSet)
+  @_Concurrency::MainActor func messageCenterViewModel(_: ApptentiveKit::MessageCenterViewModel, didDeleteSectionsWith sectionIndexes: Foundation::IndexSet)
+  @_Concurrency::MainActor func messageCenterViewModel(_: ApptentiveKit::MessageCenterViewModel, didDeleteRowsAt indexPaths: [Foundation::IndexPath])
+  @_Concurrency::MainActor func messageCenterViewModel(_: ApptentiveKit::MessageCenterViewModel, didUpdateRowsAt indexPaths: [Foundation::IndexPath])
+  @_Concurrency::MainActor func messageCenterViewModel(_: ApptentiveKit::MessageCenterViewModel, didInsertRowsAt indexPaths: [Foundation::IndexPath])
+  @_Concurrency::MainActor func messageCenterViewModelDidEndUpdates(_: ApptentiveKit::MessageCenterViewModel)
+  @_Concurrency::MainActor func messageCenterViewModelMessageListDidLoad(_: ApptentiveKit::MessageCenterViewModel)
+  @_Concurrency::MainActor func messageCenterViewModelDraftMessageDidUpdate(_: ApptentiveKit::MessageCenterViewModel)
 }
-@_hasMissingDesignatedInitializers @_Concurrency.MainActor public class MessageCenterViewModel {
-  @_Concurrency.MainActor final public let headingTitle: Swift.String
-  @_Concurrency.MainActor final public let branding: Swift.String?
-  @_Concurrency.MainActor final public let composerTitle: Swift.String
-  @_Concurrency.MainActor final public let composerSendButtonTitle: Swift.String
-  @_Concurrency.MainActor final public let composerAttachButtonTitle: Swift.String
-  @_Concurrency.MainActor final public let composerPlaceholderText: Swift.String
-  @_Concurrency.MainActor final public let composerCloseConfirmBody: Swift.String
-  @_Concurrency.MainActor final public let composerCloseDiscardButtonTitle: Swift.String
-  @_Concurrency.MainActor final public let composerCloseCancelButtonTitle: Swift.String
-  @_Concurrency.MainActor final public let greetingTitle: Swift.String
-  @_Concurrency.MainActor final public let greetingBody: Swift.String
-  @_Concurrency.MainActor final public let greetingImageURL: Foundation.URL
-  @_Concurrency.MainActor final public let statusBody: Swift.String?
-  @_Concurrency.MainActor public var groupedMessages: [[ApptentiveKit.MessageCenterViewModel.Message]]
-  @_Concurrency.MainActor public var hasLoadedMessages: Swift.Bool
-  @_Concurrency.MainActor public var thumbnailSize: CoreFoundation.CGSize {
+@_hasMissingDesignatedInitializers @_Concurrency::MainActor public class MessageCenterViewModel {
+  @_Concurrency::MainActor final public let headingTitle: Swift::String
+  @_Concurrency::MainActor final public let branding: Swift::String?
+  @_Concurrency::MainActor final public let composerTitle: Swift::String
+  @_Concurrency::MainActor final public let composerSendButtonTitle: Swift::String
+  @_Concurrency::MainActor final public let composerAttachButtonTitle: Swift::String
+  @_Concurrency::MainActor final public let composerPlaceholderText: Swift::String
+  @_Concurrency::MainActor final public let composerCloseConfirmBody: Swift::String
+  @_Concurrency::MainActor final public let composerCloseDiscardButtonTitle: Swift::String
+  @_Concurrency::MainActor final public let composerCloseCancelButtonTitle: Swift::String
+  @_Concurrency::MainActor final public let greetingTitle: Swift::String
+  @_Concurrency::MainActor final public let greetingBody: Swift::String
+  @_Concurrency::MainActor final public let greetingImageURL: Foundation::URL
+  @_Concurrency::MainActor final public let statusBody: Swift::String?
+  @_Concurrency::MainActor public var groupedMessages: [[ApptentiveKit::MessageCenterViewModel.ApptentiveKit::Message]]
+  @_Concurrency::MainActor public var hasLoadedMessages: Swift::Bool
+  @_Concurrency::MainActor public var thumbnailSize: CoreFoundation::CGSize {
     get
     set
   }
-  @_Concurrency.MainActor final public let profileNamePlaceholder: Swift.String
-  @_Concurrency.MainActor final public let profileEmailPlaceholder: Swift.String
-  @_Concurrency.MainActor final public let profileCancelButtonText: Swift.String
-  @_Concurrency.MainActor final public let profileSaveButtonText: Swift.String
-  @_Concurrency.MainActor final public let profileEmailInvalidError: Swift.String
-  @_Concurrency.MainActor final public let editProfileViewTitle: Swift.String
-  @_Concurrency.MainActor final public let editProfileNamePlaceholder: Swift.String
-  @_Concurrency.MainActor final public let editProfileEmailPlaceholder: Swift.String
-  @_Concurrency.MainActor final public let editProfileCancelButtonText: Swift.String
-  @_Concurrency.MainActor final public let editProfileSaveButtonText: Swift.String
-  @_Concurrency.MainActor final public let profileMode: ApptentiveKit.MessageCenterViewModel.ProfileMode
-  @_Concurrency.MainActor final public let closeButtonAccessibilityLabel: Swift.String
-  @_Concurrency.MainActor final public let closeButtonAccessibilityHint: Swift.String
-  @_Concurrency.MainActor final public let profileButtonAccessibilityLabel: Swift.String
-  @_Concurrency.MainActor final public let profileButtonAccessibilityHint: Swift.String
-  @_Concurrency.MainActor final public let sendButtonAccessibilityLabel: Swift.String
-  @_Concurrency.MainActor final public let sendButtonAccessibilityHint: Swift.String
-  @_Concurrency.MainActor final public let attachButtonAccessibilityLabel: Swift.String
-  @_Concurrency.MainActor final public let attachButtonAccessibilityHint: Swift.String
-  @_Concurrency.MainActor final public let attachmentOptionsTitle: Swift.String
-  @_Concurrency.MainActor final public let attachmentOptionsImagesButton: Swift.String
-  @_Concurrency.MainActor final public let attachmentOptionsFilesButton: Swift.String
-  @_Concurrency.MainActor final public let attachmentOptionsCancelButton: Swift.String
-  @_Concurrency.MainActor final public let showAttachmentButtonAccessibilityHint: Swift.String
-  @_Concurrency.MainActor final public let downloadAttachmentButtonAccessibilityHint: Swift.String
-  @_Concurrency.MainActor public var emailAddress: Swift.String? {
+  @_Concurrency::MainActor final public let profileNamePlaceholder: Swift::String
+  @_Concurrency::MainActor final public let profileEmailPlaceholder: Swift::String
+  @_Concurrency::MainActor final public let profileCancelButtonText: Swift::String
+  @_Concurrency::MainActor final public let profileSaveButtonText: Swift::String
+  @_Concurrency::MainActor final public let profileEmailInvalidError: Swift::String
+  @_Concurrency::MainActor final public let editProfileViewTitle: Swift::String
+  @_Concurrency::MainActor final public let editProfileNamePlaceholder: Swift::String
+  @_Concurrency::MainActor final public let editProfileEmailPlaceholder: Swift::String
+  @_Concurrency::MainActor final public let editProfileCancelButtonText: Swift::String
+  @_Concurrency::MainActor final public let editProfileSaveButtonText: Swift::String
+  @_Concurrency::MainActor final public let profileMode: ApptentiveKit::MessageCenterViewModel.ApptentiveKit::ProfileMode
+  @_Concurrency::MainActor final public let closeButtonAccessibilityLabel: Swift::String
+  @_Concurrency::MainActor final public let closeButtonAccessibilityHint: Swift::String
+  @_Concurrency::MainActor final public let profileButtonAccessibilityLabel: Swift::String
+  @_Concurrency::MainActor final public let profileButtonAccessibilityHint: Swift::String
+  @_Concurrency::MainActor final public let sendButtonAccessibilityLabel: Swift::String
+  @_Concurrency::MainActor final public let sendButtonAccessibilityHint: Swift::String
+  @_Concurrency::MainActor final public let attachButtonAccessibilityLabel: Swift::String
+  @_Concurrency::MainActor final public let attachButtonAccessibilityHint: Swift::String
+  @_Concurrency::MainActor final public let attachmentOptionsTitle: Swift::String
+  @_Concurrency::MainActor final public let attachmentOptionsImagesButton: Swift::String
+  @_Concurrency::MainActor final public let attachmentOptionsFilesButton: Swift::String
+  @_Concurrency::MainActor final public let attachmentOptionsCancelButton: Swift::String
+  @_Concurrency::MainActor final public let showAttachmentButtonAccessibilityHint: Swift::String
+  @_Concurrency::MainActor final public let downloadAttachmentButtonAccessibilityHint: Swift::String
+  @_Concurrency::MainActor public var emailAddress: Swift::String? {
     get
     set
   }
-  @_Concurrency.MainActor public var name: Swift.String? {
+  @_Concurrency::MainActor public var name: Swift::String? {
     get
     set
   }
-  @_Concurrency.MainActor public var profileIsValid: Swift.Bool
-  @_Concurrency.MainActor public var shouldRequestProfile: Swift.Bool
-  @_Concurrency.MainActor public var shouldAllowProfileEdit: Swift.Bool
+  @_Concurrency::MainActor public var profileIsValid: Swift::Bool
+  @_Concurrency::MainActor public var shouldRequestProfile: Swift::Bool
+  @_Concurrency::MainActor public var shouldAllowProfileEdit: Swift::Bool
   public enum ProfileMode {
     case optionalEmail
     case requiredEmail
     case hidden
-    public static func == (a: ApptentiveKit.MessageCenterViewModel.ProfileMode, b: ApptentiveKit.MessageCenterViewModel.ProfileMode) -> Swift.Bool
-    public func hash(into hasher: inout Swift.Hasher)
-    public var hashValue: Swift.Int {
+    public static func == (a: ApptentiveKit::MessageCenterViewModel.ApptentiveKit::ProfileMode, b: ApptentiveKit::MessageCenterViewModel.ApptentiveKit::ProfileMode) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
       get
     }
   }
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor public var oldestUnreadMessageIndexPath: Foundation.IndexPath? {
+  @_Concurrency::MainActor public var oldestUnreadMessageIndexPath: Foundation::IndexPath? {
     get
   }
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor public var newestMessageIndexPath: Foundation.IndexPath? {
+  @_Concurrency::MainActor public var newestMessageIndexPath: Foundation::IndexPath? {
     get
   }
-  #endif
-  @_Concurrency.MainActor public func commitProfileEdits()
-  @_Concurrency.MainActor public func cancelProfileEdits()
-  @_Concurrency.MainActor public func launch()
-  @_Concurrency.MainActor public func cancel()
-  @_Concurrency.MainActor public var numberOfMessageGroups: Swift.Int {
+  @_Concurrency::MainActor public func commitProfileEdits() async throws
+  @_Concurrency::MainActor public func cancelProfileEdits()
+  @_Concurrency::MainActor public func launch()
+  @_Concurrency::MainActor public func cancel()
+  @_Concurrency::MainActor public var numberOfMessageGroups: Swift::Int {
     get
   }
-  @_Concurrency.MainActor public func markMessageAsRead(at indexPath: Foundation.IndexPath)
-  @_Concurrency.MainActor public func numberOfMessagesInGroup(at index: Swift.Int) -> Swift.Int
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor public func dateStringForMessagesInGroup(at index: Swift.Int) -> Swift.String?
-  #endif
-  @_Concurrency.MainActor public func message(at indexPath: Foundation.IndexPath) -> ApptentiveKit.MessageCenterViewModel.Message
-  @_Concurrency.MainActor public func downloadAttachment(at index: Swift.Int, inMessageAt indexPath: Foundation.IndexPath) async throws
-  @_Concurrency.MainActor public var draftMessage: ApptentiveKit.MessageCenterViewModel.Message {
+  @_Concurrency::MainActor public func markMessageAsRead(at indexPath: Foundation::IndexPath)
+  @_Concurrency::MainActor public func numberOfMessagesInGroup(at index: Swift::Int) -> Swift::Int
+  @_Concurrency::MainActor public func dateStringForMessagesInGroup(at index: Swift::Int) -> Swift::String?
+  @_Concurrency::MainActor public func message(at indexPath: Foundation::IndexPath) -> ApptentiveKit::MessageCenterViewModel.ApptentiveKit::Message
+  @_Concurrency::MainActor public func downloadAttachment(at index: Swift::Int, inMessageAt indexPath: Foundation::IndexPath) async throws
+  @_Concurrency::MainActor public var draftMessage: ApptentiveKit::MessageCenterViewModel.ApptentiveKit::Message {
     get
   }
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor public var draftMessageBody: Swift.String? {
+  @_Concurrency::MainActor public var draftMessageBody: Swift::String? {
     get
     set
   }
-  #endif
-  @_Concurrency.MainActor public var draftAttachments: [ApptentiveKit.MessageCenterViewModel.Message.Attachment] {
+  @_Concurrency::MainActor public var draftAttachments: [ApptentiveKit::MessageCenterViewModel.ApptentiveKit::Message.ApptentiveKit::Attachment] {
     get
   }
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor public func addImageAttachment(_ image: UIKit.UIImage, name: Swift.String?) async throws
-  #endif
-  @_Concurrency.MainActor public func addFileAttachment(at sourceURL: Foundation.URL) async throws
-  @_Concurrency.MainActor public func removeAttachment(at index: Swift.Int) async throws
-  @_Concurrency.MainActor public var remainingAttachmentSlots: Swift.Int {
+  @_Concurrency::MainActor public func addImageAttachment(_ image: UIKit::UIImage, name: Swift::String?) async throws
+  @_Concurrency::MainActor public func addFileAttachment(at sourceURL: Foundation::URL) async throws
+  @_Concurrency::MainActor public func removeAttachment(at index: Swift::Int) async throws
+  @_Concurrency::MainActor public var remainingAttachmentSlots: Swift::Int {
     get
   }
-  @_Concurrency.MainActor public var canAddAttachment: Swift.Bool {
+  @_Concurrency::MainActor public var canAddAttachment: Swift::Bool {
     get
   }
-  @_Concurrency.MainActor public var canSendMessage: Swift.Bool {
+  @_Concurrency::MainActor public var canSendMessage: Swift::Bool {
     get
   }
-  @_Concurrency.MainActor public func sendMessage() async throws
-  @_Concurrency.MainActor public func getGreetingImage() async throws -> UIKit.UIImage
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor public func getProfilePhoto(for indexPath: Foundation.IndexPath) async throws -> UIKit.UIImage?
-  #endif
+  @_Concurrency::MainActor public func sendMessage() async throws
+  @_Concurrency::MainActor public func getGreetingImage() async throws -> UIKit::UIImage
+  @_Concurrency::MainActor public func getProfilePhoto(for indexPath: Foundation::IndexPath) async throws -> UIKit::UIImage?
   @objc deinit
 }
-public enum MessageCenterViewModelError : Swift.Error {
+public enum MessageCenterViewModelError : Swift::Error {
   case attachmentCountGreaterThanMax
   case unableToGetImageData
-  public static func == (a: ApptentiveKit.MessageCenterViewModelError, b: ApptentiveKit.MessageCenterViewModelError) -> Swift.Bool
-  public func hash(into hasher: inout Swift.Hasher)
-  public var hashValue: Swift.Int {
+  public static func == (a: ApptentiveKit::MessageCenterViewModelError, b: ApptentiveKit::MessageCenterViewModelError) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
     get
   }
 }
-extension ApptentiveKit.Apptentive {
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor final public var engagementManifestURL: Foundation.URL? {
+extension ApptentiveKit::Apptentive {
+  @_Concurrency::MainActor final public var engagementManifestURL: Foundation::URL? {
     get
   }
-  #endif
-  public enum ConversationState : Swift.String {
+  public enum ConversationState : Swift::String {
     case none
     case placeholder
     case anonymousPending
@@ -720,265 +770,253 @@ extension ApptentiveKit.Apptentive {
     case anonymous
     case loggedIn
     case loggedOut
-    #if compiler(>=5.3) && $NonescapableTypes
-    public init?(rawValue: Swift.String)
-    #endif
-    public typealias RawValue = Swift.String
-    public var rawValue: Swift.String {
+    public init?(rawValue: Swift::String)
+    public typealias RawValue = Swift::String
+    public var rawValue: Swift::String {
       get
     }
   }
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor final public func loadEngagementManifest(at url: Foundation.URL?) async throws
-  #endif
-  @_Concurrency.MainActor final public func getInteractionList() async -> [ApptentiveKit.Apptentive.InteractionListItem]
-  @_Concurrency.MainActor final public func presentInteraction(with id: Swift.String) async throws
-  @_Concurrency.MainActor final public func presentInteraction(at url: Foundation.URL) async throws
+  nonisolated final public func loadEngagementManifest(at url: Foundation::URL?) async throws
+  nonisolated final public func getInteractionList() async -> [ApptentiveKit::Apptentive.ApptentiveKit::InteractionListItem]
+  nonisolated final public func presentInteraction(with id: Swift::String) async throws
+  nonisolated final public func presentInteraction(at url: Foundation::URL) async throws
   public struct InteractionListItem {
-    public let id: Swift.String
-    public let displayName: Swift.String
-    public let typeName: Swift.String
+    public let id: Swift::String
+    public let displayName: Swift::String
+    public let typeName: Swift::String
   }
-  @_Concurrency.MainActor final public func getEventList(_ completion: @escaping ([Swift.String]) -> Swift.Void)
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor final public func getConnectionInfo() async -> (ApptentiveKit.Apptentive.ConversationState, Swift.String?, Swift.String?)
-  #endif
+  nonisolated final public func getEventList(_ completion: @escaping @_Concurrency::MainActor @Sendable ([Swift::String]) -> Swift::Void)
+  nonisolated final public func getConnectionInfo() async -> (ApptentiveKit::Apptentive.ApptentiveKit::ConversationState, Swift::String?, Swift::String?)
 }
 @objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @available(iOS 26, *)
-@_Concurrency.MainActor @preconcurrency public class GlassDialogButton : UIKit.UIView {
-  #if compiler(>=5.3) && $IsolatedDeinit
-  @objc @_Concurrency.MainActor deinit
-  #else
-  @objc deinit
-  #endif
+@_Concurrency::MainActor @preconcurrency public class GlassDialogButton : UIKit::UIView {
+  @objc @_Concurrency::MainActor deinit
 }
-extension ApptentiveKit.SurveyViewModel {
-  @_hasMissingDesignatedInitializers @_Concurrency.MainActor public class Question {
-    @_Concurrency.MainActor final public let text: Foundation.AttributedString
-    @_Concurrency.MainActor final public let isRequired: Swift.Bool
-    @_Concurrency.MainActor final public let requiredText: Swift.String?
-    @_Concurrency.MainActor final public let errorMessage: Swift.String
-    @_Concurrency.MainActor final public let instructions: Swift.String?
-    @_Concurrency.MainActor public var isMarkedAsInvalid: Swift.Bool {
+extension ApptentiveKit::SurveyViewModel {
+  @_hasMissingDesignatedInitializers @_Concurrency::MainActor public class Question : Combine::ObservableObject {
+    @_Concurrency::MainActor final public let text: Foundation::AttributedString
+    @_Concurrency::MainActor final public let isRequired: Swift::Bool
+    @_Concurrency::MainActor final public let requiredText: Swift::String?
+    @_Concurrency::MainActor final public let errorMessage: Swift::String
+    @_Concurrency::MainActor final public let instructions: Swift::String?
+    @Combine::Published<Swift::Bool> @_projectedValueProperty($isMarkedAsInvalid) @_Concurrency::MainActor public var isMarkedAsInvalid: Swift::Bool {
       get
+      @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
       set
     }
-    @_Concurrency.MainActor public var accessibilityLabel: Swift.String {
+    @_Concurrency::MainActor public var $isMarkedAsInvalid: Combine::Published<Swift::Bool>.Combine::Publisher {
+      get
+      @available(macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, *)
+      set
+    }
+    @_Concurrency::MainActor public var accessibilityLabel: Swift::String {
       get
     }
+    public typealias ObjectWillChangePublisher = Combine::ObservableObjectPublisher
     @objc deinit
   }
 }
-public struct Event : Swift.ExpressibleByStringLiteral, Swift.CustomDebugStringConvertible, Swift.CustomStringConvertible, Swift.Sendable {
-  public var customData: ApptentiveKit.CustomData
-  public init(name: Swift.String)
-  public init(stringLiteral value: Swift.String)
-  public var debugDescription: Swift.String {
+public struct Event : Swift::ExpressibleByStringLiteral, Swift::CustomDebugStringConvertible, Swift::CustomStringConvertible, Swift::Sendable {
+  public var customData: ApptentiveKit::CustomData
+  public init(name: Swift::String)
+  public init(stringLiteral value: Swift::String)
+  public var debugDescription: Swift::String {
     get
   }
-  public var description: Swift.String {
+  public var description: Swift::String {
     get
   }
-  public typealias ExtendedGraphemeClusterLiteralType = Swift.String
-  public typealias StringLiteralType = Swift.String
-  public typealias UnicodeScalarLiteralType = Swift.String
+  public typealias ExtendedGraphemeClusterLiteralType = Swift::String
+  public typealias StringLiteralType = Swift::String
+  public typealias UnicodeScalarLiteralType = Swift::String
 }
-@_Concurrency.MainActor open class InteractionPresenter {
-  @_Concurrency.MainActor public init()
-  @_Concurrency.MainActor open func presentMessageCenter(with viewModel: ApptentiveKit.MessageCenterViewModel) async throws
-  @_Concurrency.MainActor open func presentSurvey(with viewModel: ApptentiveKit.SurveyViewModel) async throws
-  @_Concurrency.MainActor open func presentEnjoymentDialog(with viewModel: ApptentiveKit.DialogViewModel) async throws
-  @_Concurrency.MainActor open func presentTextModal(with viewModel: ApptentiveKit.DialogViewModel) async throws
-  @_Concurrency.MainActor open func presentViewController(_ viewControllerToPresent: UIKit.UIViewController) async throws
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor public var validatedPresentingViewController: UIKit.UIViewController? {
+@_Concurrency::MainActor open class InteractionPresenter {
+  @_Concurrency::MainActor public init()
+  @_Concurrency::MainActor open func presentMessageCenter(with viewModel: ApptentiveKit::MessageCenterViewModel) async throws
+  @_Concurrency::MainActor open func presentSurvey(with viewModel: ApptentiveKit::SurveyViewModel) async throws
+  @_Concurrency::MainActor open func presentEnjoymentDialog(with viewModel: ApptentiveKit::DialogViewModel) async throws
+  @_Concurrency::MainActor open func presentTextModal(with viewModel: ApptentiveKit::DialogViewModel) async throws
+  @_Concurrency::MainActor open func presentViewController(_ viewControllerToPresent: UIKit::UIViewController) async throws
+  @_Concurrency::MainActor public var validatedPresentingViewController: UIKit::UIViewController? {
     get
   }
-  #endif
-  @_Concurrency.MainActor public var messageCenterCurrentlyPresented: Swift.Bool {
+  @_Concurrency::MainActor public var messageCenterCurrentlyPresented: Swift::Bool {
     get
   }
-  @_Concurrency.MainActor open func dismissPresentedViewController(animated: Swift.Bool)
+  @_Concurrency::MainActor open func dismissPresentedViewController(animated: Swift::Bool)
   @objc deinit
 }
-public enum InteractionPresenterError : Swift.Error, Swift.Equatable {
-  case notImplemented(Swift.String, Swift.String)
-  case decodingFailed(Swift.String, Swift.String)
+public enum InteractionPresenterError : Swift::Error, Swift::Equatable {
+  case notImplemented(Swift::String, Swift::String)
+  case decodingFailed(Swift::String, Swift::String)
   case noPresentingViewController
-  public static func == (a: ApptentiveKit.InteractionPresenterError, b: ApptentiveKit.InteractionPresenterError) -> Swift.Bool
+  public static func == (a: ApptentiveKit::InteractionPresenterError, b: ApptentiveKit::InteractionPresenterError) -> Swift::Bool
 }
-extension ApptentiveKit.Apptentive {
-  @objc @_Concurrency.MainActor public static var fontName: Swift.String? {
+extension ApptentiveKit::Apptentive {
+  @_Concurrency::MainActor @objc public static var fontName: Swift::String? {
     @objc get
     @objc set
   }
 }
-extension Foundation.NSNotification.Name {
-  public static let apptentiveEventEngaged: Foundation.Notification.Name
+extension Foundation::NSNotification.Foundation::Name {
+  public static let apptentiveEventEngaged: Foundation::Notification.Foundation::Name
 }
-@_Concurrency.MainActor public protocol DialogViewModelDelegate : AnyObject {
-  @_Concurrency.MainActor func dialogViewModel(_: ApptentiveKit.DialogViewModel, didLoadImage: ApptentiveKit.DialogViewModel.Image)
-  @_Concurrency.MainActor func dismiss()
+@_Concurrency::MainActor public protocol DialogViewModelDelegate : AnyObject {
+  @_Concurrency::MainActor func dialogViewModel(_: ApptentiveKit::DialogViewModel, didLoadImage: ApptentiveKit::DialogViewModel.ApptentiveKit::Image)
+  @_Concurrency::MainActor func dismiss()
 }
-@_hasMissingDesignatedInitializers @_Concurrency.MainActor public class DialogViewModel {
-  @_Concurrency.MainActor final public let title: Foundation.AttributedString?
-  @_Concurrency.MainActor final public let message: Foundation.AttributedString?
-  @_Concurrency.MainActor final public let dialogType: ApptentiveKit.DialogViewModel.DialogType
-  @_Concurrency.MainActor final public let actions: [ApptentiveKit.DialogViewModel.Action]
-  @_Concurrency.MainActor public var dialogContainsImage: Swift.Bool
-  @_Concurrency.MainActor public var image: ApptentiveKit.DialogViewModel.Image {
+@_hasMissingDesignatedInitializers @_Concurrency::MainActor public class DialogViewModel {
+  @_Concurrency::MainActor final public let title: Foundation::AttributedString?
+  @_Concurrency::MainActor final public let message: Foundation::AttributedString?
+  @_Concurrency::MainActor final public let dialogType: ApptentiveKit::DialogViewModel.ApptentiveKit::DialogType
+  @_Concurrency::MainActor final public let actions: [ApptentiveKit::DialogViewModel.ApptentiveKit::Action]
+  @_Concurrency::MainActor public var dialogContainsImage: Swift::Bool
+  @_Concurrency::MainActor public var image: ApptentiveKit::DialogViewModel.ApptentiveKit::Image {
     get
     set
   }
-  @_Concurrency.MainActor public var maxHeight: Swift.Int
-  @_Concurrency.MainActor weak public var delegate: (any ApptentiveKit.DialogViewModelDelegate)?
-  @_Concurrency.MainActor public func buttonSelected(at position: Swift.Int)
-  @_Concurrency.MainActor public func launch()
-  @_Concurrency.MainActor public func cancel()
+  @_Concurrency::MainActor public var position: ApptentiveKit::DialogViewModel.ApptentiveKit::Position
+  @_Concurrency::MainActor public var verticalMargins: CoreFoundation::CGFloat
+  @_Concurrency::MainActor weak public var delegate: (any ApptentiveKit::DialogViewModelDelegate)?
+  @_Concurrency::MainActor public func buttonSelected(at position: Swift::Int)
+  @_Concurrency::MainActor public func launch()
+  @_Concurrency::MainActor public func cancel()
   public enum DialogType {
     case enjoymentDialog
     case textModal
-    public static func == (a: ApptentiveKit.DialogViewModel.DialogType, b: ApptentiveKit.DialogViewModel.DialogType) -> Swift.Bool
-    public func hash(into hasher: inout Swift.Hasher)
-    public var hashValue: Swift.Int {
+    public static func == (a: ApptentiveKit::DialogViewModel.ApptentiveKit::DialogType, b: ApptentiveKit::DialogViewModel.ApptentiveKit::DialogType) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+  public enum Position : Swift::String, Swift::Sendable, Swift::Codable, Swift::RawRepresentable {
+    case top
+    case center
+    case bottom
+    public init?(rawValue: Swift::String)
+    public typealias RawValue = Swift::String
+    public var rawValue: Swift::String {
       get
     }
   }
   @objc deinit
 }
-@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @_Concurrency.MainActor @preconcurrency public class DialogView : UIKit.UIView {
-  @objc @_Concurrency.MainActor @preconcurrency dynamic public var titleTextColor: UIKit.UIColor
-  @objc @_Concurrency.MainActor @preconcurrency dynamic public var messageTextColor: UIKit.UIColor
-  @objc @_Concurrency.MainActor @preconcurrency dynamic public var titleFont: UIKit.UIFont
-  @objc @_Concurrency.MainActor @preconcurrency dynamic public var messageFont: UIKit.UIFont
-  @objc @_Concurrency.MainActor @preconcurrency dynamic public var headerImage: UIKit.UIImage?
-  @objc @_Concurrency.MainActor @preconcurrency dynamic public var cornerRadius: CoreFoundation.CGFloat
-  @objc @_Concurrency.MainActor @preconcurrency dynamic public var buttonSpacing: CoreFoundation.CGFloat
-  @objc @_Concurrency.MainActor @preconcurrency dynamic public var buttonInset: UIKit.UIEdgeInsets
-  @objc @_Concurrency.MainActor @preconcurrency dynamic public var separatorsAreHidden: Swift.Bool
-  @objc @_Concurrency.MainActor @preconcurrency dynamic public var separatorColor: UIKit.UIColor
-  @objc @_Concurrency.MainActor @preconcurrency dynamic public var imageInset: UIKit.UIEdgeInsets {
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @_Concurrency::MainActor @preconcurrency public class DialogView : UIKit::UIView {
+  @objc @_Concurrency::MainActor @preconcurrency dynamic public var titleTextColor: UIKit::UIColor
+  @objc @_Concurrency::MainActor @preconcurrency dynamic public var messageTextColor: UIKit::UIColor
+  @objc @_Concurrency::MainActor @preconcurrency dynamic public var titleFont: UIKit::UIFont
+  @objc @_Concurrency::MainActor @preconcurrency dynamic public var messageFont: UIKit::UIFont
+  @objc @_Concurrency::MainActor @preconcurrency dynamic public var headerImage: UIKit::UIImage?
+  @objc @_Concurrency::MainActor @preconcurrency dynamic public var cornerRadius: CoreFoundation::CGFloat
+  @objc @_Concurrency::MainActor @preconcurrency dynamic public var buttonSpacing: CoreFoundation::CGFloat
+  @objc @_Concurrency::MainActor @preconcurrency dynamic public var buttonInset: UIKit::UIEdgeInsets
+  @objc @_Concurrency::MainActor @preconcurrency dynamic public var separatorsAreHidden: Swift::Bool
+  @objc @_Concurrency::MainActor @preconcurrency dynamic public var separatorColor: UIKit::UIColor
+  @objc @_Concurrency::MainActor @preconcurrency dynamic public var imageInset: UIKit::UIEdgeInsets {
     @objc get
     @objc set
   }
-  @_Concurrency.MainActor @preconcurrency @objc override dynamic public func didMoveToWindow()
-  @_Concurrency.MainActor @preconcurrency @objc override dynamic public func layoutSubviews()
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func didMoveToWindow()
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func layoutSubviews()
   @objc deinit
 }
-extension ApptentiveKit.SurveyViewModel {
-  @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @_Concurrency.MainActor public class FreeformQuestion : ApptentiveKit.SurveyViewModel.Question {
-    @_Concurrency.MainActor final public let placeholderText: Swift.String?
-    @_Concurrency.MainActor final public let allowMultipleLines: Swift.Bool
-    @_Concurrency.MainActor public var value: Swift.String? {
+extension ApptentiveKit::SurveyViewModel {
+  @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @_Concurrency::MainActor public class FreeformQuestion : ApptentiveKit::SurveyViewModel.ApptentiveKit::Question {
+    @_Concurrency::MainActor final public let placeholderText: Swift::String?
+    @_Concurrency::MainActor final public let allowMultipleLines: Swift::Bool
+    @Combine::Published<Swift::String?> @_projectedValueProperty($value) @_Concurrency::MainActor public var value: Swift::String? {
       get
+      @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+      set
+    }
+    @_Concurrency::MainActor public var $value: Combine::Published<Swift::String?>.Combine::Publisher {
+      get
+      @available(macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, *)
       set
     }
     @objc deinit
   }
 }
-extension ApptentiveKit.Apptentive {
-  #if compiler(>=5.3) && $NonescapableTypes
+extension ApptentiveKit::Apptentive {
   @available(swift, deprecated: 1.0, message: "Use the 'register(with:completion:) method that takes an 'AppCredentials' argument.")
-  @objc(registerWithConfiguration:completion:) @_Concurrency.MainActor final public func register(with configuration: ApptentiveKit.ApptentiveConfiguration, completion: (@Sendable (Swift.Bool) -> Swift.Void)? = nil)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc(engage:fromViewController:) @_Concurrency.MainActor final public func engage(_ event: Swift.String, fromViewController viewController: UIKit.UIViewController?)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc(engage:fromViewController:completion:) @_Concurrency.MainActor final public func engage(_ event: Swift.String, fromViewController viewController: UIKit.UIViewController?, completion: (@Sendable (Swift.Bool) -> Swift.Void)? = nil)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
+  @objc(registerWithConfiguration:completion:) nonisolated final public func register(with configuration: ApptentiveKit::ApptentiveConfiguration, completion: (@Sendable (Swift::Bool) -> Swift::Void)? = nil)
+  @objc(engage:fromViewController:) nonisolated final public func engage(_ event: Swift::String, fromViewController viewController: UIKit::UIViewController?)
+  @objc(engage:fromViewController:completion:) nonisolated final public func engage(_ event: Swift::String, fromViewController viewController: UIKit::UIViewController?, completion: (@Sendable (Swift::Bool) -> Swift::Void)? = nil)
   @available(swift, deprecated: 1.0, message: "Create an 'Event' object and subscript its 'customData' property.")
-  @objc(engage:withCustomData:fromViewController:) @_Concurrency.MainActor final public func engage(event: Swift.String, withCustomData customData: [Swift.AnyHashable : Any]?, from viewController: UIKit.UIViewController?)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
+  @objc(engage:withCustomData:fromViewController:) nonisolated final public func engage(event: Swift::String, withCustomData customData: [Swift::AnyHashable : Any]?, from viewController: UIKit::UIViewController?)
   @available(swift, deprecated: 1.0, message: "Create an 'Event' object and subscript its 'customData' property.")
-  @objc(engage:withCustomData:fromViewController:completion:) @_Concurrency.MainActor final public func engage(event: Swift.String, withCustomData customData: [Swift.AnyHashable : Any]?, from viewController: UIKit.UIViewController?, completion: (@Sendable (Swift.Bool) -> Swift.Void)? = nil)
-  #endif
+  @objc(engage:withCustomData:fromViewController:completion:) nonisolated final public func engage(event: Swift::String, withCustomData customData: [Swift::AnyHashable : Any]?, from viewController: UIKit::UIViewController?, completion: (@Sendable (Swift::Bool) -> Swift::Void)? = nil)
   @available(swift, deprecated: 1.0, message: "Use the 'canShowInteraction(event:)' method instead.")
-  @objc @_Concurrency.MainActor final public func queryCanShowInteraction(forEvent event: Swift.String, completion: @escaping @Sendable (Swift.Bool) -> Swift.Void)
+  @objc nonisolated final public func queryCanShowInteraction(forEvent event: Swift::String, completion: @escaping @Sendable (Swift::Bool) -> Swift::Void)
   @available(swift, deprecated: 1.0, message: "Use the 'canShowMessageCenter()' method instead.")
-  @objc @_Concurrency.MainActor final public func queryCanShowMessageCenter(completion: @escaping @Sendable (Swift.Bool) -> Swift.Void)
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc(presentMessageCenterFromViewController:) @_Concurrency.MainActor final public func presentMessageCenterCompat(from viewController: UIKit.UIViewController?)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
+  @objc nonisolated final public func queryCanShowMessageCenter(completion: @escaping @Sendable (Swift::Bool) -> Swift::Void)
+  @objc(presentMessageCenterFromViewController:) nonisolated final public func presentMessageCenterCompat(from viewController: UIKit::UIViewController?)
   @available(swift, deprecated: 1.0, message: "Use the async version of this method.")
-  @objc(presentMessageCenterFromViewController:completion:) @_Concurrency.MainActor final public func presentMessageCenterCompat(from viewController: UIKit.UIViewController?, completion: (@Sendable (Swift.Bool) -> Swift.Void)? = nil)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc(presentMessageCenterFromViewController:withCustomData:) @_Concurrency.MainActor final public func presentMessageCenterCompat(from viewController: UIKit.UIViewController?, withCustomData customData: [Swift.AnyHashable : Any]?)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
+  @objc(presentMessageCenterFromViewController:completion:) nonisolated final public func presentMessageCenterCompat(from viewController: UIKit::UIViewController?, completion: (@Sendable (Swift::Bool) -> Swift::Void)? = nil)
+  @objc(presentMessageCenterFromViewController:withCustomData:) nonisolated final public func presentMessageCenterCompat(from viewController: UIKit::UIViewController?, withCustomData customData: [Swift::AnyHashable : Any]?)
   @available(swift, deprecated: 1.0, message: "Use the async version of this method.")
-  @objc(presentMessageCenterFromViewController:withCustomData:completion:) @_Concurrency.MainActor final public func presentMessageCenterCompat(from viewController: UIKit.UIViewController?, withCustomData customData: [Swift.AnyHashable : Any]?, completion: (@Sendable (Swift.Bool) -> Swift.Void)? = nil)
-  #endif
+  @objc(presentMessageCenterFromViewController:withCustomData:completion:) nonisolated final public func presentMessageCenterCompat(from viewController: UIKit::UIViewController?, withCustomData customData: [Swift::AnyHashable : Any]?, completion: (@Sendable (Swift::Bool) -> Swift::Void)? = nil)
   @available(swift, deprecated: 1.0, message: "Subscript the 'personCustomData' property instead.")
-  @objc @_Concurrency.MainActor final public func removeCustomPersonData(withKey key: Swift.String)
+  @objc nonisolated final public func removeCustomPersonData(withKey key: Swift::String)
   @available(swift, deprecated: 1.0, message: "Subscript the 'deviceCustomData' property instead.")
-  @objc @_Concurrency.MainActor final public func removeCustomDeviceData(withKey key: Swift.String)
+  @objc nonisolated final public func removeCustomDeviceData(withKey key: Swift::String)
   @available(swift, deprecated: 1.0, message: "Subscript the 'deviceCustomData' property instead.")
-  @objc(addCustomDeviceDataString:withKey:) @_Concurrency.MainActor final public func addCustomDeviceData(_ string: Swift.String, withKey key: Swift.String)
+  @objc(addCustomDeviceDataString:withKey:) nonisolated final public func addCustomDeviceData(_ string: Swift::String, withKey key: Swift::String)
   @available(swift, deprecated: 1.0, message: "Subscript the 'deviceCustomData' property instead.")
-  @objc(addCustomDeviceDataNumber:withKey:) @_Concurrency.MainActor final public func addCustomDeviceData(_ number: Foundation.NSNumber, withKey key: Swift.String)
+  @objc(addCustomDeviceDataNumber:withKey:) nonisolated final public func addCustomDeviceData(_ number: Foundation::NSNumber, withKey key: Swift::String)
   @available(swift, deprecated: 1.0, message: "Subscript the 'deviceCustomData' property instead.")
-  @objc(addCustomDeviceDataBool:withKey:) @_Concurrency.MainActor final public func addCustomDeviceData(_ boolValue: Swift.Bool, withKey key: Swift.String)
+  @objc(addCustomDeviceDataBool:withKey:) nonisolated final public func addCustomDeviceData(_ boolValue: Swift::Bool, withKey key: Swift::String)
   @available(swift, deprecated: 1.0, message: "Subscript the 'personCustomData' property instead.")
-  @objc(addCustomPersonDataString:withKey:) @_Concurrency.MainActor final public func addCustomPersonData(_ string: Swift.String, withKey key: Swift.String)
+  @objc(addCustomPersonDataString:withKey:) nonisolated final public func addCustomPersonData(_ string: Swift::String, withKey key: Swift::String)
   @available(swift, deprecated: 1.0, message: "Subscript the 'personCustomData' property instead.")
-  @objc(addCustomPersonDataNumber:withKey:) @_Concurrency.MainActor final public func addCustomPersonData(_ number: Foundation.NSNumber, withKey key: Swift.String)
+  @objc(addCustomPersonDataNumber:withKey:) nonisolated final public func addCustomPersonData(_ number: Foundation::NSNumber, withKey key: Swift::String)
   @available(swift, deprecated: 1.0, message: "Subscript the 'personCustomData' property instead.")
-  @objc(addCustomPersonDataBool:withKey:) @_Concurrency.MainActor final public func addCustomPersonData(_ boolValue: Swift.Bool, withKey key: Swift.String)
-  #if compiler(>=5.3) && $NonescapableTypes
+  @objc(addCustomPersonDataBool:withKey:) nonisolated final public func addCustomPersonData(_ boolValue: Swift::Bool, withKey key: Swift::String)
   @available(swift, deprecated: 1.0, message: "Use the method whose completion handler takes a Result<Void, Error> parameter.")
-  @objc @_Concurrency.MainActor final public func logIn(withToken token: Swift.String, completion: @escaping @Sendable (Swift.Bool, (any Swift.Error)?) -> Swift.Void)
-  #endif
+  @objc nonisolated final public func logIn(withToken token: Swift::String, completion: @escaping @Sendable (Swift::Bool, (any Swift::Error)?) -> Swift::Void)
   @available(swift, deprecated: 1.0, message: "Use the method whose completion handler takes a Result<Void, Error> parameter.")
-  @objc @_Concurrency.MainActor final public func logOut()
-  #if compiler(>=5.3) && $NonescapableTypes
+  @objc nonisolated final public func logOut()
   @available(swift, deprecated: 1.0, message: "Assign an object that conforms to the 'ApptentiveDelegate' protocol to the Apptentive instance's 'delegate' property.")
-  @objc @_Concurrency.MainActor final public var authenticationFailureCallback: ApptentiveKit.ApptentiveAuthenticationFailureCallback? {
+  @objc nonisolated final public var authenticationFailureCallback: ApptentiveKit::ApptentiveAuthenticationFailureCallback? {
     @objc get
     @objc set
   }
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
   @available(swift, deprecated: 1.0, message: "Use the method whose completion handler takes a Result<Void, Error> parameter.")
-  @objc @_Concurrency.MainActor final public func updateToken(_ token: Swift.String, completion: (@Sendable (Swift.Bool) -> Swift.Void)? = nil)
-  #endif
+  @objc nonisolated final public func updateToken(_ token: Swift::String, completion: (@Sendable (Swift::Bool) -> Swift::Void)? = nil)
   @available(swift, deprecated: 1.0, message: "Log level is no longer supported. Use the filtering in Xcode or Console app.")
-  @objc @_Concurrency.MainActor final public var logLevel: ApptentiveKit.ApptentiveLogLevel {
+  @objc nonisolated final public var logLevel: ApptentiveKit::ApptentiveLogLevel {
     @objc get
     @objc set
   }
 }
-extension UIKit.UIButton {
+extension UIKit::UIButton {
   @available(swift, deprecated: 1.0, message: "Set the 'apptentiveStyle' property to 'ApptentiveButtonStyle.pill'.")
-  @objc @_Concurrency.MainActor @preconcurrency public static let apptentivePillRadius: CoreFoundation.CGFloat
+  @objc @_Concurrency::MainActor @preconcurrency public static let apptentivePillRadius: CoreFoundation::CGFloat
   @available(swift, deprecated: 1.0, message: "Use the 'apptentiveStyle' property.")
-  @objc @_Concurrency.MainActor @preconcurrency public static var apptentiveCornerRadius: CoreFoundation.CGFloat {
+  @objc @_Concurrency::MainActor @preconcurrency public static var apptentiveCornerRadius: CoreFoundation::CGFloat {
     @objc get
     @objc set
   }
 }
-extension UIKit.UITableView {
+extension UIKit::UITableView {
   @available(swift, deprecated: 1.0, message: "Use the 'apptentive' property on 'UITableView.Style'.")
-  @objc @_Concurrency.MainActor @preconcurrency public static var apptentiveStyle: Swift.Int {
+  @objc @_Concurrency::MainActor @preconcurrency public static var apptentiveStyle: Swift::Int {
     @objc get
     @objc set
   }
 }
-extension UIKit.UIViewController {
+extension UIKit::UIViewController {
   @available(swift, deprecated: 1.0, message: "Use the 'apptentive' property on 'UIModalPresentationStyle'.")
-  @objc @_Concurrency.MainActor @preconcurrency dynamic public var apptentiveModalPresentationStyle: UIKit.UIModalPresentationStyle {
+  @objc @_Concurrency::MainActor @preconcurrency dynamic public var apptentiveModalPresentationStyle: UIKit::UIModalPresentationStyle {
     @objc get
     @objc set
   }
 }
 @available(swift, deprecated: 1.0, message: "Use the 'AuthenticationFailureReason' enumeration.")
-public typealias ApptentiveAuthenticationFailureCallback = (ApptentiveKit.ApptentiveAuthenticationFailureReason, Swift.String?) -> Swift.Void
+public typealias ApptentiveAuthenticationFailureCallback = (ApptentiveKit::ApptentiveAuthenticationFailureReason, Swift::String?) -> Swift::Void
 @available(swift, deprecated: 1.0, message: "Use the 'AuthenticationFailureReason' enumeration.")
-@objc public enum ApptentiveAuthenticationFailureReason : Swift.Int {
+@objc public enum ApptentiveAuthenticationFailureReason : Swift::Int {
   case unknown = 0
   case invalidAlgorithm = 1
   case malformedToken = 2
@@ -991,37 +1029,33 @@ public typealias ApptentiveAuthenticationFailureCallback = (ApptentiveKit.Appten
   case missingAppKey = 9
   case missingAppSignature = 10
   case invalidKeySignaturePair = 11
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.Int)
-  #endif
+  public init?(rawValue: Swift::Int)
   @available(swift, deprecated: 1.0, message: "Use the 'AuthenticationFailureReason' enumeration.")
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
     get
   }
 }
 @objc @available(swift, deprecated: 1.0, message: "Set the properties from this class on the 'Apptentive' object directly.")
-public class ApptentiveConfiguration : ObjectiveC.NSObject {
-  @objc final public let apptentiveKey: Swift.String
-  @objc final public let apptentiveSignature: Swift.String
+public class ApptentiveConfiguration : ObjectiveC::NSObject {
+  @objc final public let apptentiveKey: Swift::String
+  @objc final public let apptentiveSignature: Swift::String
   @available(*, deprecated, message: "Logging now uses iOS's Unified Logging features so logs are no longer filtered by the SDK.")
-  @objc public var logLevel: ApptentiveKit.ApptentiveLogLevel
+  @objc public var logLevel: ApptentiveKit::ApptentiveLogLevel
   @available(*, deprecated, message: "Logging now uses iOS's Unified Logging features so redaction of sensitive information is handled automatically.")
-  @objc public var shouldSanitizeLogMessages: Swift.Bool
-  @objc public var overrideBaseURL: Foundation.URL?
-  @objc public var region: Swift.String?
+  @objc public var shouldSanitizeLogMessages: Swift::Bool
+  @objc public var overrideBaseURL: Foundation::URL?
+  @objc public var region: Swift::String?
   @available(swift, deprecated: 1.0, message: "Set the 'distributionName' property on 'Apptentive' directly before calling 'register(with:completion)'.")
-  @objc public var distributionName: Swift.String?
+  @objc public var distributionName: Swift::String?
   @available(swift, deprecated: 1.0, message: "Set the 'distributionVersion' property on 'Apptentive' directly before calling 'register(with:completion)'.")
-  @objc public var distributionVersion: Swift.String?
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc(initWithApptentiveKey:apptentiveSignature:) required public init?(apptentiveKey: Swift.String, apptentiveSignature: Swift.String)
-  #endif
-  @objc public static func configuration(apptentiveKey key: Swift.String, apptentiveSignature signature: Swift.String) -> ApptentiveKit.ApptentiveConfiguration
+  @objc public var distributionVersion: Swift::String?
+  @objc(initWithApptentiveKey:apptentiveSignature:) required public init?(apptentiveKey: Swift::String, apptentiveSignature: Swift::String)
+  @objc public static func configuration(apptentiveKey key: Swift::String, apptentiveSignature signature: Swift::String) -> ApptentiveKit::ApptentiveConfiguration
   @objc deinit
 }
 @available(*, deprecated, message: "The SDK now uses Unified Logging, so logs are filtered by the logging system.")
-@objc public enum ApptentiveLogLevel : Swift.UInt {
+@objc public enum ApptentiveLogLevel : Swift::UInt {
   case undefined = 0
   case crit = 1
   case error = 2
@@ -1029,280 +1063,352 @@ public class ApptentiveConfiguration : ObjectiveC.NSObject {
   case info = 4
   case debug = 5
   case verbose = 6
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.UInt)
-  #endif
+  public init?(rawValue: Swift::UInt)
   @available(*, deprecated, message: "The SDK now uses Unified Logging, so logs are filtered by the logging system.")
-  public typealias RawValue = Swift.UInt
-  public var rawValue: Swift.UInt {
+  public typealias RawValue = Swift::UInt
+  public var rawValue: Swift::UInt {
     get
   }
 }
-@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @_Concurrency.MainActor @preconcurrency public class DialogButton : UIKit.UIButton {
-  @objc @_Concurrency.MainActor @preconcurrency dynamic public var titleFont: UIKit.UIFont
-  @objc @_Concurrency.MainActor @preconcurrency dynamic public var cornerRadius: CoreFoundation.CGFloat
-  @objc @_Concurrency.MainActor @preconcurrency dynamic public var borderWidth: CoreFoundation.CGFloat
-  @objc @_Concurrency.MainActor @preconcurrency dynamic public var borderColor: UIKit.UIColor
-  @_Concurrency.MainActor @preconcurrency @objc override dynamic public var intrinsicContentSize: CoreFoundation.CGSize {
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @_Concurrency::MainActor @preconcurrency public class DialogButton : UIKit::UIButton {
+  @objc @_Concurrency::MainActor @preconcurrency dynamic public var titleFont: UIKit::UIFont
+  @objc @_Concurrency::MainActor @preconcurrency dynamic public var cornerRadius: CoreFoundation::CGFloat
+  @objc @_Concurrency::MainActor @preconcurrency dynamic public var borderWidth: CoreFoundation::CGFloat
+  @objc @_Concurrency::MainActor @preconcurrency dynamic public var borderColor: UIKit::UIColor
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public var intrinsicContentSize: CoreFoundation::CGSize {
     @objc get
   }
-  @_Concurrency.MainActor @preconcurrency @objc override dynamic public func layoutSubviews()
-  @_Concurrency.MainActor @preconcurrency @objc override dynamic public func didMoveToWindow()
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func layoutSubviews()
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func didMoveToWindow()
   @objc deinit
 }
-@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @_Concurrency.MainActor @preconcurrency public class DismissButton : ApptentiveKit.DialogButton {
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @_Concurrency::MainActor @preconcurrency public class DismissButton : ApptentiveKit::DialogButton {
   @objc deinit
 }
-@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @_Concurrency.MainActor @preconcurrency public class InteractionButton : ApptentiveKit.DialogButton {
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @_Concurrency::MainActor @preconcurrency public class InteractionButton : ApptentiveKit::DialogButton {
   @objc deinit
 }
-@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @_Concurrency.MainActor @preconcurrency public class YesButton : ApptentiveKit.DialogButton {
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @_Concurrency::MainActor @preconcurrency public class YesButton : ApptentiveKit::DialogButton {
   @objc deinit
 }
-@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @_Concurrency.MainActor @preconcurrency public class NoButton : ApptentiveKit.DialogButton {
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @_Concurrency::MainActor @preconcurrency public class NoButton : ApptentiveKit::DialogButton {
   @objc deinit
 }
-@objc @_inheritsConvenienceInitializers @_Concurrency.MainActor @preconcurrency public class ApptentiveNavigationController : UIKit.UINavigationController {
-  @_Concurrency.MainActor @preconcurrency @objc override dynamic public var preferredStatusBarStyle: UIKit.UIStatusBarStyle {
+@objc @_inheritsConvenienceInitializers @_Concurrency::MainActor @preconcurrency public class ApptentiveNavigationController : UIKit::UINavigationController {
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public var preferredStatusBarStyle: UIKit::UIStatusBarStyle {
     @objc get
   }
-  @objc @_Concurrency.MainActor @preconcurrency public static var prefersLargeHeader: Swift.Bool
-  #if compiler(>=5.3) && $NonescapableTypes
+  @objc @_Concurrency::MainActor @preconcurrency public static var prefersLargeHeader: Swift::Bool
   @available(iOS 5.0, *)
-  @_Concurrency.MainActor @preconcurrency @objc override dynamic public init(navigationBarClass: Swift.AnyClass?, toolbarClass: Swift.AnyClass?)
-  #endif
-  @_Concurrency.MainActor @preconcurrency @objc override dynamic public init(rootViewController: UIKit.UIViewController)
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor @preconcurrency @objc override dynamic public init(nibName nibNameOrNil: Swift.String?, bundle nibBundleOrNil: Foundation.Bundle?)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor @preconcurrency @objc required dynamic public init?(coder aDecoder: Foundation.NSCoder)
-  #endif
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public init(navigationBarClass: Swift::AnyClass?, toolbarClass: Swift::AnyClass?)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public init(rootViewController: UIKit::UIViewController)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public init(nibName nibNameOrNil: Swift::String?, bundle nibBundleOrNil: Foundation::Bundle?)
+  @_Concurrency::MainActor @preconcurrency @objc required dynamic public init?(coder aDecoder: Foundation::NSCoder)
   @objc deinit
 }
-@_Concurrency.MainActor extension UIKit.UITableView {
-  @_Concurrency.MainActor public static var apptentiveQuestionSeparatorHeight: CoreFoundation.CGFloat
+@_Concurrency::MainActor extension UIKit::UITableView {
+  @_Concurrency::MainActor public static var apptentiveQuestionSeparatorHeight: CoreFoundation::CGFloat
 }
-@_Concurrency.MainActor extension UIKit.UITableView.Style {
-  @_Concurrency.MainActor public static var apptentive: UIKit.UITableView.Style
+@_Concurrency::MainActor extension UIKit::UITableView.UIKit::Style {
+  @_Concurrency::MainActor public static var apptentive: UIKit::UITableView.UIKit::Style
 }
-@_Concurrency.MainActor extension UIKit.UIModalPresentationStyle {
-  @_Concurrency.MainActor public static var apptentive: UIKit.UIModalPresentationStyle
+@_Concurrency::MainActor extension UIKit::UIModalPresentationStyle {
+  @_Concurrency::MainActor public static var apptentive: UIKit::UIModalPresentationStyle
 }
-@_Concurrency.MainActor extension UIKit.UIBarButtonItem {
-  @objc @_Concurrency.MainActor public static var apptentiveClose: UIKit.UIBarButtonItem
-  @objc @_Concurrency.MainActor public static var appentiveRefresh: UIKit.UIBarButtonItem
-  @objc @_Concurrency.MainActor public static var apptentiveProfileEdit: UIKit.UIBarButtonItem
+@_Concurrency::MainActor extension UIKit::UIBarButtonItem {
+  @objc @_Concurrency::MainActor public static var apptentiveClose: UIKit::UIBarButtonItem
+  @objc @_Concurrency::MainActor public static var appentiveRefresh: UIKit::UIBarButtonItem
+  @objc @_Concurrency::MainActor public static var apptentiveProfileEdit: UIKit::UIBarButtonItem
 }
-@_Concurrency.MainActor extension UIKit.UIButton {
-  @_Concurrency.MainActor public static var apptentiveClose: UIKit.UIButton?
-  public enum ApptentiveButtonStyle : Swift.Equatable {
+@_Concurrency::MainActor extension UIKit::UIButton {
+  @_Concurrency::MainActor public static var apptentiveClose: UIKit::UIButton?
+  public enum ApptentiveButtonStyle : Swift::Equatable {
     case pill
-    case radius(CoreFoundation.CGFloat)
-    public static func == (a: UIKit.UIButton.ApptentiveButtonStyle, b: UIKit.UIButton.ApptentiveButtonStyle) -> Swift.Bool
+    case radius(CoreFoundation::CGFloat)
+    public static func == (a: UIKit::UIButton.ApptentiveKit::ApptentiveButtonStyle, b: UIKit::UIButton.ApptentiveKit::ApptentiveButtonStyle) -> Swift::Bool
   }
-  @_Concurrency.MainActor public static var apptentiveStyle: UIKit.UIButton.ApptentiveButtonStyle
+  @_Concurrency::MainActor public static var apptentiveStyle: UIKit::UIButton.ApptentiveKit::ApptentiveButtonStyle
 }
-@_Concurrency.MainActor extension UIKit.UIImage {
-  @objc @_Concurrency.MainActor public static var apptentiveMessageAttachmentButton: UIKit.UIImage?
-  @objc @_Concurrency.MainActor public static var apptentiveMessageSendButton: UIKit.UIImage?
-  @objc @_Concurrency.MainActor public static var apptentiveSentMessageBubble: UIKit.UIImage?
-  @objc @_Concurrency.MainActor public static var apptentiveReceivedMessageBubble: UIKit.UIImage?
-  @objc @_Concurrency.MainActor public static var apptentiveAttachmentPlaceholder: UIKit.UIImage?
-  @objc @_Concurrency.MainActor public static var apptentiveAttachmentRemoveButton: UIKit.UIImage?
-  @objc @_Concurrency.MainActor public static var apptentiveHeaderLogo: UIKit.UIImage?
-  @objc @_Concurrency.MainActor public static var apptentiveRadioButton: UIKit.UIImage?
-  @objc @_Concurrency.MainActor public static var apptentiveCheckbox: UIKit.UIImage?
-  @objc @_Concurrency.MainActor public static var apptentiveRadioButtonSelected: UIKit.UIImage?
-  @objc @_Concurrency.MainActor public static var apptentiveCheckboxSelected: UIKit.UIImage?
-  @objc @_Concurrency.MainActor public static var apptentiveDialogHeader: UIKit.UIImage?
+@_Concurrency::MainActor extension UIKit::UIImage {
+  @objc @_Concurrency::MainActor public static var apptentiveMessageAttachmentButton: UIKit::UIImage?
+  @objc @_Concurrency::MainActor public static var apptentiveMessageSendButton: UIKit::UIImage?
+  @objc @_Concurrency::MainActor public static var apptentiveSentMessageBubble: UIKit::UIImage?
+  @objc @_Concurrency::MainActor public static var apptentiveReceivedMessageBubble: UIKit::UIImage?
+  @objc @_Concurrency::MainActor public static var apptentiveAttachmentPlaceholder: UIKit::UIImage?
+  @objc @_Concurrency::MainActor public static var apptentiveAttachmentRemoveButton: UIKit::UIImage?
+  @objc @_Concurrency::MainActor public static var apptentiveHeaderLogo: UIKit::UIImage?
+  @objc @_Concurrency::MainActor public static var apptentiveRadioButton: UIKit::UIImage?
+  @objc @_Concurrency::MainActor public static var apptentiveCheckbox: UIKit::UIImage?
+  @objc @_Concurrency::MainActor public static var apptentiveRadioButtonSelected: UIKit::UIImage?
+  @objc @_Concurrency::MainActor public static var apptentiveCheckboxSelected: UIKit::UIImage?
+  @objc @_Concurrency::MainActor public static var apptentiveDialogHeader: UIKit::UIImage?
 }
-@_Concurrency.MainActor extension UIKit.UIColor {
-  @objc @_Concurrency.MainActor public static var apptentiveMessageCenterTextInputBackground: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveMessageCenterTextInputPlaceholder: UIKit.UIColor
+@_Concurrency::MainActor extension UIKit::UIColor {
+  @objc @_Concurrency::MainActor public static var apptentiveMessageCenterTextInputBackground: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveMessageCenterTextInputPlaceholder: UIKit::UIColor
   @available(*, deprecated, message: "This property has been renamed to 'apptentiveMessageTextInputPlaceholder'.")
-  @objc @_Concurrency.MainActor public static var apptentiveMessageTextViewPlaceholder: UIKit.UIColor {
+  @objc @_Concurrency::MainActor public static var apptentiveMessageTextViewPlaceholder: UIKit::UIColor {
     @objc get
     @objc set
   }
-  @objc @_Concurrency.MainActor public static var apptentiveMessageCenterTextInput: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentivetextInputTint: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveMessageCenterTextInputBorder: UIKit.UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveMessageCenterTextInput: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentivetextInputTint: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveMessageCenterTextInputBorder: UIKit::UIColor
   @available(*, deprecated, message: "This property has been renamed to 'apptentiveMessageCenterTextInputBorder'.")
-  @objc @_Concurrency.MainActor public static var apptentiveMessageCenterTextViewBorder: UIKit.UIColor {
+  @objc @_Concurrency::MainActor public static var apptentiveMessageCenterTextViewBorder: UIKit::UIColor {
     @objc get
     @objc set
   }
-  @objc @_Concurrency.MainActor public static var apptentiveMessageCenterAttachmentButton: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveMessageTextInputPlaceholder: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveMessageCenterStatus: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveMessageCenterGreetingBody: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveMessageCenterGreetingTitle: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveMessageBubbleInbound: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveMessageBubbleOutbound: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveMessageLabelInbound: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveMessageLabelOutbound: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveQuestionLabel: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveInstructionsLabel: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveChoiceLabel: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveError: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveTint: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveSecondaryLabel: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveRangeControlBorder: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveSurveyIntroduction: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveSurveyTextInputBackground: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveTextInputBorder: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveOtherTextInputBorder: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveOtherTextInputBackground: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveTextInputBackground: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveTextInput: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveTextInputPlaceholder: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveMinMaxLabel: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveGroupedBackground: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveSecondaryGroupedBackground: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveSeparator: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveImageSelected: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveImageNotSelected: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveSubmitButton: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveBranchedSurveyFooter: UIKit.UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveMessageCenterAttachmentButton: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveMessageTextInputPlaceholder: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveMessageCenterStatus: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveMessageCenterGreetingBody: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveMessageCenterGreetingTitle: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveMessageBubbleInbound: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveMessageBubbleOutbound: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveMessageLabelInbound: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveMessageLabelOutbound: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveQuestionLabel: UIKit::UIColor {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor public static var apptentiveInstructionsLabel: UIKit::UIColor {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor public static var apptentiveChoiceLabel: UIKit::UIColor {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor public static var apptentiveError: UIKit::UIColor {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor public static var apptentiveTint: UIKit::UIColor {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor public static var apptentiveSecondaryLabel: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveRangeControlBorder: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveSurveyIntroduction: UIKit::UIColor {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor public static var apptentiveSurveyTextInputBackground: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveTextInputBorder: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveOtherTextInputBorder: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveOtherTextInputBackground: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveTextInputBackground: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveTextInput: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveTextInputPlaceholder: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveMinMaxLabel: UIKit::UIColor {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor public static var apptentiveGroupedBackground: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveSecondaryGroupedBackground: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveSeparator: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveImageSelected: UIKit::UIColor {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor public static var apptentiveImageNotSelected: UIKit::UIColor {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor public static var apptentiveSubmitButton: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveBranchedSurveyFooter: UIKit::UIColor
   @available(*, deprecated, message: "This property has been renamed to 'apptentiveSubmitStatusLabel'.")
-  @_Concurrency.MainActor public static var apptentiveSubmitLabel: UIKit.UIColor {
+  @_Concurrency::MainActor public static var apptentiveSubmitLabel: UIKit::UIColor {
     get
     set
   }
-  @objc @_Concurrency.MainActor public static var apptentiveSubmitStatusLabel: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveTermsOfServiceLabel: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveSubmitButtonTitle: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveSubmitButtonBorder: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveQuestionSeparator: UIKit.UIColor
-  @_Concurrency.MainActor public static var apptentiveUnselectedSurveyIndicatorSegment: UIKit.UIColor
-  @_Concurrency.MainActor public static var apptentiveSelectedSurveyIndicatorSegment: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveMessageCenterBackground: UIKit.UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveSubmitStatusLabel: UIKit::UIColor {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor public static var apptentiveTermsOfServiceLabel: UIKit::UIColor {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor public static var apptentiveSubmitButtonTitle: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveSubmitButtonBorder: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveQuestionSeparator: UIKit::UIColor
+  @_Concurrency::MainActor public static var apptentiveUnselectedSurveyIndicatorSegment: UIKit::UIColor
+  @_Concurrency::MainActor public static var apptentiveSelectedSurveyIndicatorSegment: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveMessageCenterBackground: UIKit::UIColor
   @available(*, deprecated, message: "This property has been renamed to 'apptentiveAttachmentRemoveButton'.")
-  @objc @_Concurrency.MainActor public static var apptentiveMessageCenterAttachmentDeleteButton: UIKit.UIColor {
+  @objc @_Concurrency::MainActor public static var apptentiveMessageCenterAttachmentDeleteButton: UIKit::UIColor {
     @objc get
     @objc set
   }
-  @objc @_Concurrency.MainActor public static var apptentiveAttachmentRemoveButton: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveMessageCenterComposeBoxBackground: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveMessageCenterComposeBoxSeparator: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveTextInputBorderSelected: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveDisclaimerLabel: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveDialogBackground: UIKit.UIColor?
-  @objc @_Concurrency.MainActor public static var apptentiveDialogTitle: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveDialogMessage: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveDialogButtonBackground: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveDialogButtonLabel: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveButtonBorder: UIKit.UIColor
-  @objc @_Concurrency.MainActor public static var apptentiveDialogSeparator: UIKit.UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveAttachmentRemoveButton: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveMessageCenterComposeBoxBackground: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveMessageCenterComposeBoxSeparator: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveTextInputBorderSelected: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveDisclaimerLabel: UIKit::UIColor {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor public static var apptentiveDialogBackground: UIKit::UIColor?
+  @objc @_Concurrency::MainActor public static var apptentiveDialogTitle: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveDialogMessage: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveDialogButtonBackground: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveDialogButtonLabel: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveButtonBorder: UIKit::UIColor
+  @objc @_Concurrency::MainActor public static var apptentiveDialogSeparator: UIKit::UIColor
 }
-@_Concurrency.MainActor extension UIKit.UIFont {
-  @objc @_Concurrency.MainActor public static var apptentiveMessageCenterTextInputPlaceholder: UIKit.UIFont
-  @objc @_Concurrency.MainActor public static var apptentiveMessageCenterTextInput: UIKit.UIFont
-  @objc @_Concurrency.MainActor public static var apptentiveTextInputPlaceholder: UIKit.UIFont
-  @objc @_Concurrency.MainActor public static var apptentiveMessageCenterStatus: UIKit.UIFont
-  @objc @_Concurrency.MainActor public static var apptentiveMessageCenterGreetingTitle: UIKit.UIFont
-  @objc @_Concurrency.MainActor public static var apptentiveMessageCenterGreetingBody: UIKit.UIFont
-  @objc @_Concurrency.MainActor public static var apptentiveMessageCenterAttachmentLabel: UIKit.UIFont
-  @objc @_Concurrency.MainActor public static var apptentiveQuestionLabel: UIKit.UIFont
-  @objc @_Concurrency.MainActor public static var apptentiveTermsOfServiceLabel: UIKit.UIFont
-  @objc @_Concurrency.MainActor public static var apptentiveChoiceLabel: UIKit.UIFont
-  @objc @_Concurrency.MainActor public static var apptentiveMessageLabel: UIKit.UIFont
-  @objc @_Concurrency.MainActor public static var apptentiveMinMaxLabel: UIKit.UIFont
-  @objc @_Concurrency.MainActor public static var apptentiveSenderLabel: UIKit.UIFont
-  @objc @_Concurrency.MainActor public static var apptentiveMessageDateLabel: UIKit.UIFont
-  @objc @_Concurrency.MainActor public static var apptentiveInstructionsLabel: UIKit.UIFont
-  @objc @_Concurrency.MainActor public static var apptentiveSurveyIntroductionLabel: UIKit.UIFont
+@_Concurrency::MainActor extension UIKit::UIFont {
+  @objc @_Concurrency::MainActor public static var apptentiveMessageCenterTextInputPlaceholder: UIKit::UIFont
+  @objc @_Concurrency::MainActor public static var apptentiveMessageCenterTextInput: UIKit::UIFont
+  @objc @_Concurrency::MainActor public static var apptentiveTextInputPlaceholder: UIKit::UIFont
+  @objc @_Concurrency::MainActor public static var apptentiveMessageCenterStatus: UIKit::UIFont
+  @objc @_Concurrency::MainActor public static var apptentiveMessageCenterGreetingTitle: UIKit::UIFont
+  @objc @_Concurrency::MainActor public static var apptentiveMessageCenterGreetingBody: UIKit::UIFont
+  @objc @_Concurrency::MainActor public static var apptentiveMessageCenterAttachmentLabel: UIKit::UIFont
+  @objc @_Concurrency::MainActor public static var apptentiveQuestionLabel: UIKit::UIFont {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor public static var apptentiveTermsOfServiceLabel: UIKit::UIFont {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor public static var apptentiveChoiceLabel: UIKit::UIFont {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor public static var apptentiveMessageLabel: UIKit::UIFont
+  @objc @_Concurrency::MainActor public static var apptentiveMinMaxLabel: UIKit::UIFont {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor public static var apptentiveSenderLabel: UIKit::UIFont
+  @objc @_Concurrency::MainActor public static var apptentiveMessageDateLabel: UIKit::UIFont
+  @objc @_Concurrency::MainActor public static var apptentiveInstructionsLabel: UIKit::UIFont {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor public static var apptentiveSurveyIntroductionLabel: UIKit::UIFont {
+    @objc get
+    @objc set
+  }
   @available(*, deprecated, message: "This property has been renamed to 'apptentiveSubmitStatusLabel'.")
-  @_Concurrency.MainActor public static var apptentiveSubmitLabel: UIKit.UIFont {
+  @_Concurrency::MainActor public static var apptentiveSubmitLabel: UIKit::UIFont {
     get
     set
   }
-  @objc @_Concurrency.MainActor public static var apptentiveSubmitStatusLabel: UIKit.UIFont
-  @objc @_Concurrency.MainActor public static var apptentiveDisclaimerLabel: UIKit.UIFont
-  @objc @_Concurrency.MainActor public static var apptentiveSubmitButtonTitle: UIKit.UIFont
-  @objc @_Concurrency.MainActor public static var apptentiveTextInput: UIKit.UIFont
-  @objc @_Concurrency.MainActor public static var apptentiveDialogTitle: UIKit.UIFont
-  @objc @_Concurrency.MainActor public static var apptentiveDialogText: UIKit.UIFont
-  @objc @_Concurrency.MainActor public static var apptentiveDialogMessage: UIKit.UIFont
-  @objc @_Concurrency.MainActor public static var apptentiveDialogButton: UIKit.UIFont
+  @objc @_Concurrency::MainActor public static var apptentiveSubmitStatusLabel: UIKit::UIFont {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor public static var apptentiveDisclaimerLabel: UIKit::UIFont {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor public static var apptentiveSubmitButtonTitle: UIKit::UIFont {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor public static var apptentiveTextInput: UIKit::UIFont {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor public static var apptentiveDialogTitle: UIKit::UIFont
+  @objc @_Concurrency::MainActor public static var apptentiveDialogText: UIKit::UIFont
+  @objc @_Concurrency::MainActor public static var apptentiveDialogMessage: UIKit::UIFont
+  @objc @_Concurrency::MainActor public static var apptentiveDialogButton: UIKit::UIFont
 }
-@_Concurrency.MainActor extension UIKit.UIToolbar {
-  @objc public enum ToolbarMode : Swift.Int {
+@_Concurrency::MainActor extension UIKit::UIToolbar {
+  @objc public enum ToolbarMode : Swift::Int {
     case alwaysShown
     case hiddenWhenEmpty
-    #if compiler(>=5.3) && $NonescapableTypes
-    public init?(rawValue: Swift.Int)
-    #endif
+    public init?(rawValue: Swift::Int)
     @available(iOS 2.0, *)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
-  @objc @_Concurrency.MainActor public static var apptentiveMode: UIKit.UIToolbar.ToolbarMode
+  @objc @_Concurrency::MainActor public static var apptentiveMode: UIKit::UIToolbar.ApptentiveKit::ToolbarMode
 }
-@_Concurrency.MainActor extension CoreFoundation.CGFloat {
-  @_Concurrency.MainActor public static var apptentiveButtonBorderWidth: CoreFoundation.CGFloat
-  @_Concurrency.MainActor public static var apptentiveDialogCornerRadius: CoreFoundation.CGFloat
-  @_Concurrency.MainActor public static var apptentiveDialogButtonSpacing: CoreFoundation.CGFloat
+@_Concurrency::MainActor extension CoreFoundation::CGFloat {
+  @_Concurrency::MainActor public static var apptentiveButtonBorderWidth: CoreFoundation::CGFloat
+  @_Concurrency::MainActor public static var apptentiveDialogCornerRadius: CoreFoundation::CGFloat
+  @_Concurrency::MainActor public static var apptentiveDialogButtonSpacing: CoreFoundation::CGFloat
 }
-@_Concurrency.MainActor extension CoreFoundation.CGSize {
-  @_Concurrency.MainActor public static var apptentiveThumbnail: CoreFoundation.CGSize
+@_Concurrency::MainActor extension CoreFoundation::CGSize {
+  @_Concurrency::MainActor public static var apptentiveThumbnail: CoreFoundation::CGSize
 }
 @available(iOS 26.0, *)
-@_Concurrency.MainActor extension UIKit.UICornerConfiguration {
-  @_Concurrency.MainActor public static var apptentiveDialogButton: UIKit.UICornerConfiguration
+@_Concurrency::MainActor extension UIKit::UICornerConfiguration {
+  @_Concurrency::MainActor public static var apptentiveDialogButton: UIKit::UICornerConfiguration
 }
-extension ApptentiveKit.DialogViewModel : Swift.Sendable {}
-extension ApptentiveKit.DialogViewModel.Image.Layout : Swift.Equatable {}
-extension ApptentiveKit.DialogViewModel.Image.Layout : Swift.Hashable {}
-extension ApptentiveKit.DialogViewModel.Image.Layout : Swift.RawRepresentable {}
-extension ApptentiveKit.DialogViewModel.Action.ActionType : Swift.Equatable {}
-extension ApptentiveKit.DialogViewModel.Action.ActionType : Swift.Hashable {}
-extension ApptentiveKit.DialogViewModel.Action.ActionType : Swift.RawRepresentable {}
-extension ApptentiveKit.SurveyViewModel : Swift.Sendable {}
-extension ApptentiveKit.MessageCenterViewModel : Swift.Sendable {}
-extension ApptentiveKit.MessageCenterViewModel.Message.SentStatus : Swift.Hashable {}
-extension ApptentiveKit.Apptentive : Swift.Sendable {}
-extension ApptentiveKit.SurveyViewModel.ChoiceQuestion.SelectionStyle : Swift.Equatable {}
-extension ApptentiveKit.SurveyViewModel.ChoiceQuestion.SelectionStyle : Swift.Hashable {}
-extension ApptentiveKit.SurveyViewModel.ChoiceQuestion.Choice : Swift.Sendable {}
-extension ApptentiveKit.Apptentive.UITheme : Swift.Equatable {}
-extension ApptentiveKit.Apptentive.UITheme : Swift.Hashable {}
-extension ApptentiveKit.Apptentive.UITheme : Swift.RawRepresentable {}
-extension ApptentiveKit.Apptentive.Region : Swift.Equatable {}
-extension ApptentiveKit.Apptentive.Region : Swift.Hashable {}
-extension ApptentiveKit.Apptentive.Region : Swift.RawRepresentable {}
-extension ApptentiveKit.AuthenticationFailureReason : Swift.Equatable {}
-extension ApptentiveKit.AuthenticationFailureReason : Swift.Hashable {}
-extension ApptentiveKit.AuthenticationFailureReason : Swift.RawRepresentable {}
-extension ApptentiveKit.SurveyViewModel.DisplayMode : Swift.Equatable {}
-extension ApptentiveKit.SurveyViewModel.DisplayMode : Swift.Hashable {}
-extension ApptentiveKit.SurveyViewModel.Page : Swift.Sendable {}
-extension ApptentiveKit.MessageCenterViewModel.ProfileMode : Swift.Equatable {}
-extension ApptentiveKit.MessageCenterViewModel.ProfileMode : Swift.Hashable {}
-extension ApptentiveKit.MessageCenterViewModelError : Swift.Equatable {}
-extension ApptentiveKit.MessageCenterViewModelError : Swift.Hashable {}
-extension ApptentiveKit.Apptentive.ConversationState : Swift.Equatable {}
-extension ApptentiveKit.Apptentive.ConversationState : Swift.Hashable {}
-extension ApptentiveKit.Apptentive.ConversationState : Swift.RawRepresentable {}
-extension ApptentiveKit.SurveyViewModel.Question : Swift.Sendable {}
-extension ApptentiveKit.InteractionPresenter : Swift.Sendable {}
-extension ApptentiveKit.DialogViewModel.DialogType : Swift.Equatable {}
-extension ApptentiveKit.DialogViewModel.DialogType : Swift.Hashable {}
+@_Concurrency::MainActor extension UIKit::UIViewController {
+  public enum MessageCenterComposerPosition {
+    case inline
+    case bottom
+    public static func == (a: UIKit::UIViewController.ApptentiveKit::MessageCenterComposerPosition, b: UIKit::UIViewController.ApptentiveKit::MessageCenterComposerPosition) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+  @_Concurrency::MainActor public static var apptentiveMessageCenterComposerPosition: UIKit::UIViewController.ApptentiveKit::MessageCenterComposerPosition
+}
+extension ApptentiveKit::DialogViewModel : Swift::Sendable {}
+extension ApptentiveKit::DialogViewModel.ApptentiveKit::Image.ApptentiveKit::Layout : Swift::Equatable {}
+extension ApptentiveKit::DialogViewModel.ApptentiveKit::Image.ApptentiveKit::Layout : Swift::Hashable {}
+extension ApptentiveKit::DialogViewModel.ApptentiveKit::Image.ApptentiveKit::Layout : Swift::RawRepresentable {}
+extension ApptentiveKit::DialogViewModel.ApptentiveKit::Action.ApptentiveKit::ActionType : Swift::Equatable {}
+extension ApptentiveKit::DialogViewModel.ApptentiveKit::Action.ApptentiveKit::ActionType : Swift::Hashable {}
+extension ApptentiveKit::DialogViewModel.ApptentiveKit::Action.ApptentiveKit::ActionType : Swift::RawRepresentable {}
+extension ApptentiveKit::SurveyViewModel : Swift::Sendable {}
+extension ApptentiveKit::MessageCenterViewModel : Swift::Sendable {}
+extension ApptentiveKit::MessageCenterViewModel.ApptentiveKit::Message.ApptentiveKit::SentStatus : Swift::Hashable {}
+extension ApptentiveKit::Apptentive : Swift::Sendable {}
+extension ApptentiveKit::SurveyViewModel.ApptentiveKit::ChoiceQuestion.ApptentiveKit::SelectionStyle : Swift::Equatable {}
+extension ApptentiveKit::SurveyViewModel.ApptentiveKit::ChoiceQuestion.ApptentiveKit::SelectionStyle : Swift::Hashable {}
+extension ApptentiveKit::SurveyViewModel.ApptentiveKit::ChoiceQuestion.ApptentiveKit::Choice : Swift::Sendable {}
+extension ApptentiveKit::Apptentive.ApptentiveKit::UITheme : Swift::Equatable {}
+extension ApptentiveKit::Apptentive.ApptentiveKit::UITheme : Swift::Hashable {}
+extension ApptentiveKit::Apptentive.ApptentiveKit::UITheme : Swift::RawRepresentable {}
+extension ApptentiveKit::Apptentive.ApptentiveKit::Region : Swift::Equatable {}
+extension ApptentiveKit::Apptentive.ApptentiveKit::Region : Swift::Hashable {}
+extension ApptentiveKit::Apptentive.ApptentiveKit::Region : Swift::RawRepresentable {}
+extension ApptentiveKit::AuthenticationFailureReason : Swift::Equatable {}
+extension ApptentiveKit::AuthenticationFailureReason : Swift::Hashable {}
+extension ApptentiveKit::AuthenticationFailureReason : Swift::RawRepresentable {}
+extension ApptentiveKit::SurveyViewModel.ApptentiveKit::DisplayMode : Swift::Equatable {}
+extension ApptentiveKit::SurveyViewModel.ApptentiveKit::DisplayMode : Swift::Hashable {}
+extension ApptentiveKit::SurveyViewModel.ApptentiveKit::Page : Swift::Sendable {}
+extension ApptentiveKit::MessageCenterViewModel.ApptentiveKit::ProfileMode : Swift::Equatable {}
+extension ApptentiveKit::MessageCenterViewModel.ApptentiveKit::ProfileMode : Swift::Hashable {}
+extension ApptentiveKit::MessageCenterViewModelError : Swift::Equatable {}
+extension ApptentiveKit::MessageCenterViewModelError : Swift::Hashable {}
+extension ApptentiveKit::Apptentive.ApptentiveKit::ConversationState : Swift::Equatable {}
+extension ApptentiveKit::Apptentive.ApptentiveKit::ConversationState : Swift::Hashable {}
+extension ApptentiveKit::Apptentive.ApptentiveKit::ConversationState : Swift::RawRepresentable {}
+extension ApptentiveKit::SurveyViewModel.ApptentiveKit::Question : Swift::Sendable {}
+extension ApptentiveKit::InteractionPresenter : Swift::Sendable {}
+extension ApptentiveKit::DialogViewModel.ApptentiveKit::DialogType : Swift::Equatable {}
+extension ApptentiveKit::DialogViewModel.ApptentiveKit::DialogType : Swift::Hashable {}
+extension ApptentiveKit::DialogViewModel.ApptentiveKit::Position : Swift::Equatable {}
+extension ApptentiveKit::DialogViewModel.ApptentiveKit::Position : Swift::Hashable {}
 @available(swift, deprecated: 1.0, message: "Use the 'AuthenticationFailureReason' enumeration.")
-extension ApptentiveKit.ApptentiveAuthenticationFailureReason : Swift.Equatable {}
+extension ApptentiveKit::ApptentiveAuthenticationFailureReason : Swift::Equatable {}
 @available(swift, deprecated: 1.0, message: "Use the 'AuthenticationFailureReason' enumeration.")
-extension ApptentiveKit.ApptentiveAuthenticationFailureReason : Swift.Hashable {}
+extension ApptentiveKit::ApptentiveAuthenticationFailureReason : Swift::Hashable {}
 @available(swift, deprecated: 1.0, message: "Use the 'AuthenticationFailureReason' enumeration.")
-extension ApptentiveKit.ApptentiveAuthenticationFailureReason : Swift.RawRepresentable {}
+extension ApptentiveKit::ApptentiveAuthenticationFailureReason : Swift::RawRepresentable {}
 @available(*, deprecated, message: "The SDK now uses Unified Logging, so logs are filtered by the logging system.")
-extension ApptentiveKit.ApptentiveLogLevel : Swift.Equatable {}
+extension ApptentiveKit::ApptentiveLogLevel : Swift::Equatable {}
 @available(*, deprecated, message: "The SDK now uses Unified Logging, so logs are filtered by the logging system.")
-extension ApptentiveKit.ApptentiveLogLevel : Swift.Hashable {}
+extension ApptentiveKit::ApptentiveLogLevel : Swift::Hashable {}
 @available(*, deprecated, message: "The SDK now uses Unified Logging, so logs are filtered by the logging system.")
-extension ApptentiveKit.ApptentiveLogLevel : Swift.RawRepresentable {}
-extension UIKit.UIToolbar.ToolbarMode : Swift.Equatable {}
-extension UIKit.UIToolbar.ToolbarMode : Swift.Hashable {}
-extension UIKit.UIToolbar.ToolbarMode : Swift.RawRepresentable {}
+extension ApptentiveKit::ApptentiveLogLevel : Swift::RawRepresentable {}
+extension UIKit::UIToolbar.ApptentiveKit::ToolbarMode : Swift::Equatable {}
+extension UIKit::UIToolbar.ApptentiveKit::ToolbarMode : Swift::Hashable {}
+extension UIKit::UIToolbar.ApptentiveKit::ToolbarMode : Swift::RawRepresentable {}
+extension UIKit::UIViewController.ApptentiveKit::MessageCenterComposerPosition : Swift::Equatable {}
+extension UIKit::UIViewController.ApptentiveKit::MessageCenterComposerPosition : Swift::Hashable {}
