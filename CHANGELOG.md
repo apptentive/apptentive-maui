@@ -38,6 +38,7 @@ This document lets you know what has changed in the Xamarin.iOS package. For cha
 #### Bugs Fixed
 
 - iOS: plugin methods can now be called from any thread. ApptentiveKit 7.4 requires calls on the main thread, so the plugin now dispatches every call to the main thread. Previously, calling the plugin from a background thread (for example, `UnreadMessageCount` from `Task.Run`) crashed the app.
+- iOS: fixed a crash on `LogOut()` after Message Center had been opened and closed (`Index out of range` in `MessageCenterViewModel`).
 
 # 2024-04-24 - v6.7.0
 

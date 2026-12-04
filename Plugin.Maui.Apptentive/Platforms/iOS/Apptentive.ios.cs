@@ -147,7 +147,12 @@ partial class ApptentiveImplementation: IApptentive
     }
 
     public void LogOut() {
-        OnMain(() => ApptentiveKit.iOS.Apptentive.Shared.LogOut());
+        // A dismissed Message Center can stay alive while a .NET wrapper still references it,
+        // and ApptentiveKit 7.4 crashes when that Message Center redraws after log out
+        // (Index out of range in MessageCenterViewModel). Release such wrappers first.
+        GC.Collect();
+        GC.WaitForPendingFinalizers();
+        MainThreadInvoker.BeginInvokeOnMainThread(() => ApptentiveKit.iOS.Apptentive.Shared.LogOut());
     }
 
     public void UpdateToken(string Token, Action<bool>? Completion) {
